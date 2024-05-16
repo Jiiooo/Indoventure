@@ -39,7 +39,7 @@ fun FirstScreen(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(500.dp, 330.dp)
-                .clip(RoundedCornerShape(0.dp, 0.dp, 150.dp, 150.dp))
+                .clip(RoundedCornerShape(0.dp, 0.dp, 200.dp, 200.dp))
         )
         Text(
             text = "Platform digital yang menyediakan informasi lengkap dan terperinci tentang destinasi wisata terpencil. Platform ini akan menjadi sumber informasi utama bagi wisatawan yang ingin menjelajahi tempat-tempat alami yang belum banyak diketahui orang.",
