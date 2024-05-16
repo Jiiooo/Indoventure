@@ -13,7 +13,7 @@
         android:theme="@style/Theme.App.Starting"
         tools:targetApi="31">
         <activity
-            android:name=".MainActivity"
+            android:name=".views.MainActivity"
             android:exported="true"
             android:label="Indoventure"
             android:theme="@style/Theme.App.Starting">
