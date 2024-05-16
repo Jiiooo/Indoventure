@@ -1,1 +1,1 @@
-Sebuah aplikasi pelayanan penyedia informasi mengenai desti nasi wisata
+Sebuah aplikasi pelayanan penyedia informasi mengenai destinasi wisata
