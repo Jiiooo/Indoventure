@@ -20,12 +20,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.indoventure.indoventure.R
 
 @Composable
 fun FirstScreen(
     modifier: Modifier = Modifier
-    ){
+){
     Column (
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier.fillMaxWidth()
@@ -46,7 +47,7 @@ fun FirstScreen(
                 .width(300.dp)
                 .padding(0.dp, 50.dp),
             maxLines = 7
-            )
+        )
         Button(onClick = { /*TODO*/ }) {
             Text(text = "Masuk Sabagai Tamu")
         }
