@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">IndoventureApp</string>
+    <string name="menu_beranda">Beranda</string>
+    <string name="menu_suka">Suka</string>
+    <string name="menu_tambah">Tambah</string>
+    <string name="disimpan">Disimpan</string>
+    <string name="akun">Akun</string>
 </resources>
