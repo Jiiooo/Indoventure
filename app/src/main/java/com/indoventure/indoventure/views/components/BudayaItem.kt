@@ -1,6 +1,7 @@
 package com.indoventure.indoventure.views.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Place
@@ -39,6 +41,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.indoventure.indoventure.R
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
+import org.w3c.dom.Text
 
 @Composable
 fun BudayaItem(
@@ -52,7 +55,7 @@ fun BudayaItem(
             Card(
                 modifier = modifier
                     .width(300.dp)
-                    .height(370.dp),
+                    .height(350.dp),
                 elevation = CardDefaults.cardElevation(10.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = Color.White
@@ -61,8 +64,8 @@ fun BudayaItem(
                 Card(
                     modifier = modifier
                         .width(300.dp)
-                        .height(320.dp)
-                        .padding(20.dp),
+                        .height(310.dp)
+                        .padding(horizontal = 20.dp, vertical = 10.dp),
                     elevation = CardDefaults.cardElevation(10.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = Color.White
@@ -126,28 +129,28 @@ fun BudayaItem(
                                 onClick(  /*TODO*/)
                             }
                         },
-                        modifier = modifier
-                            .height(30.dp)
-                            .drawWithCache {
-                                val brush = Brush.linearGradient(
-                                    listOf(
-                                        Color(0xFF9E82F0),
-                                        Color(0xFF42A5F5)
-                                    )
-                                )
-                                onDrawBehind {
-                                    drawRoundRect(
-                                        brush,
-                                        cornerRadius = CornerRadius(5.dp.toPx())
-                                    )
-                                }
-                            }
+                        modifier = Modifier.height(40.dp)
                     ) {
                         Text(
-                            "Hello Compose!",
+                            "Selengkapnya",
                             textAlign = TextAlign.Center,
                             modifier = Modifier
-                                .size(120.dp, 30.dp)
+                                .offset( x = 0.dp, y = -5.dp)
+                                .size(120.dp, 40.dp)
+                                .drawWithCache {
+                                    val brush = Brush.linearGradient(
+                                        listOf(
+                                            Color(0xFF9E82F0),
+                                            Color(0xFF42A5F5)
+                                        )
+                                    )
+                                    onDrawBehind {
+                                        drawRoundRect(
+                                            brush,
+                                            cornerRadius = CornerRadius(5.dp.toPx())
+                                        )
+                                    }
+                                }
                         )
                     }
                 }
