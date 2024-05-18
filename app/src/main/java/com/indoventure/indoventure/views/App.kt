@@ -1,5 +1,6 @@
 package com.indoventure.indoventure.views
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
@@ -52,7 +53,9 @@ fun App(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = "Contoh App Bar") },
+                title = {
+                        Text(text = "Indoventure")
+                },
                 actions = {
 //                    IconButton(onClick = { shareItem(context) }) {
 //                        Icon(

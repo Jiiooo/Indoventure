@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.outlined.ShareLocation
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -90,6 +91,7 @@ fun RekomendasiItem(
             }
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = modifier
                     .width(250.dp)
             ) {
@@ -134,7 +136,7 @@ fun RekomendasiItem(
                 modifier = modifier
                     .width(250.dp)
             ) {
-                Icon(imageVector = Icons.Default.Place, contentDescription = "Star")
+                Icon(imageVector = Icons.Outlined.ShareLocation, contentDescription = "Star")
                 Text(
                     text = "Lorem",
                     maxLines = 7
