@@ -2,6 +2,7 @@ package com.indoventure.indoventure.views.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,22 +41,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.indoventure.indoventure.R
+import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 import org.w3c.dom.Text
 
 @Composable
 fun BudayaItem(
-    onClick: (() -> Unit)?,
+    destinasi: Destinasi,
+    onItemClicked: (Int) -> Unit,
     modifier: Modifier = Modifier
     ) {
         Box(
-            modifier = modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
             Card(
                 modifier = modifier
                     .width(300.dp)
-                    .height(350.dp),
+                    .height(345.dp),
                 elevation = CardDefaults.cardElevation(10.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = Color.White
@@ -86,7 +88,7 @@ fun BudayaItem(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             modifier = modifier
                                 .width(250.dp)
-                                .padding(top = 10.dp)
+                                .padding(start = 10.dp, top = 10.dp)
                         ) {
                             Text(
                                 text = "Lorem",
@@ -99,6 +101,7 @@ fun BudayaItem(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = modifier
                                 .width(250.dp)
+                                .padding(start = 10.dp)
                         ) {
                             Text(
                                 text = "Lorem",
@@ -106,14 +109,12 @@ fun BudayaItem(
                                 maxLines = 7
                             )
                             Box {
-                                IconButton(onClick = { /*TODO*/ }) {
                                     Icon(imageVector = Icons.Outlined.BookmarkBorder,
                                         contentDescription = "Star",
                                         modifier = Modifier
                                             .size(60.dp)
                                             .offset(x = 0.dp, y = -3.dp)
                                     )
-                                }
                             }
                         }
                     }
@@ -123,20 +124,13 @@ fun BudayaItem(
                     modifier = modifier
                         .width(290.dp)
                 ) {
-                    TextButton(
-                        onClick = {
-                            if (onClick != null) {
-                                onClick(  /*TODO*/)
-                            }
-                        },
-                        modifier = Modifier.height(40.dp)
-                    ) {
                         Text(
                             "Selengkapnya",
                             textAlign = TextAlign.Center,
                             modifier = Modifier
-                                .offset( x = 0.dp, y = -5.dp)
-                                .size(120.dp, 40.dp)
+                                .clickable { onItemClicked(destinasi.id)}
+                                .size(120.dp, 25.dp)
+                                .clip(RoundedCornerShape(15.dp))
                                 .drawWithCache {
                                     val brush = Brush.linearGradient(
                                         listOf(
@@ -156,13 +150,15 @@ fun BudayaItem(
                 }
             }
         }
-    }
 
     @Preview(showBackground = true)
     @Composable
     private fun RekomendasiPrev() {
         IndoventureAppTheme{
-            BudayaItem( onClick = null )
+            BudayaItem( destinasi = Destinasi(1, "Candi Borobudur", "Budaya", "Jogja", R.drawable.a3),
+                onItemClicked = { id ->
+                    println("Destinasi : $id")
+                })
         }
 
     }

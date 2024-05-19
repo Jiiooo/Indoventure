@@ -1,0 +1,9 @@
+package com.indoventure.indoventure.data
+
+data class Destinasi(
+    val id : Int,
+    val name : String,
+    val kategori : String,
+    val lokasi : String,
+    val photo : Int
+)

@@ -2,6 +2,7 @@ package com.indoventure.indoventure.views.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,20 +45,18 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.indoventure.indoventure.R
+import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RekomendasiItem(
-    onClick: (() -> Unit)?,
+    destinasi: Destinasi,
+    onItemClicked: (Int) -> Unit,
     modifier: Modifier = Modifier
     ) {
-        Box(
-            modifier = modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Card(
-                modifier = modifier
+    Card(
+        modifier = modifier
                     .width(300.dp)
                     .height(320.dp),
                 elevation = CardDefaults.cardElevation(10.dp),
@@ -94,25 +93,21 @@ fun RekomendasiItem(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = modifier
                     .width(250.dp)
+                    .padding(top = 10.dp)
             ) {
                 Text(
                     text = "Lorem",
                     textAlign = TextAlign.Center,
                     maxLines = 7
                 )
-                TextButton(
-                    onClick = {
-                        if (onClick != null) {
-                            onClick(  /*TODO*/)
-                        }
-                    },
-                    modifier = modifier
-                ) {
                     Text(
                         "Hello Compose!",
                         textAlign = TextAlign.Center,
                         modifier = Modifier
-                            .size(120.dp, 20.dp)
+                            .clickable { onItemClicked(destinasi.id)}
+                            .size(150.dp, 20.dp)
+                            .offset( x = 20.dp)
+                            .clip(RoundedCornerShape(15.dp))
                             .drawWithCache {
                                 val brush = Brush.linearGradient(
                                     listOf(
@@ -129,21 +124,20 @@ fun RekomendasiItem(
                             }
                     )
                 }
-            }
             Row(
-                horizontalArrangement = Arrangement.Start,
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = modifier
                     .width(250.dp)
+                    .padding(top = 15.dp)
             ) {
                 Icon(imageVector = Icons.Outlined.ShareLocation, contentDescription = "Star")
                 Text(
                     text = "Lorem",
                     maxLines = 7
                 )
+                }
 
             }
-            } }
         }
 }
 
@@ -151,7 +145,10 @@ fun RekomendasiItem(
 @Composable
 private fun RekomendasiPrev() {
     IndoventureAppTheme{
-        RekomendasiItem( onClick = null )
+        RekomendasiItem( destinasi = Destinasi(1, "Candi Borobudur", "Budaya", "Jogja", R.drawable.a3),
+            onItemClicked = { id ->
+                println("Destinasi : $id")
+            })
     }
 
 }
