@@ -6,4 +6,5 @@ sealed class Screen (val route: String){
     data object Tambah: Screen("Tambah")
     data object Disimpan: Screen("Disimpan")
     data object Akun: Screen("Akun")
+    data object Detail:Screen("Detail")
 }

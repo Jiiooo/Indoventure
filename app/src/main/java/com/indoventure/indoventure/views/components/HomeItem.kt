@@ -1,6 +1,7 @@
 package com.indoventure.indoventure.views.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,10 +20,9 @@ import androidx.compose.material.icons.outlined.ShareLocation
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,22 +34,24 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.indoventure.indoventure.R
+import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 
 @Composable
-fun HomeItem(
-    onClick: (() -> Unit)?,
-    modifier: Modifier = Modifier
+fun BerandaItem(
+    destinasi: Destinasi,
+    modifier: Modifier = Modifier,
+    onItemClicked: (Int) -> Unit
     ) {
     Box(
-        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
         ) {
         Image(
-            painter = painterResource(id = R.drawable.firstview),
+            painter = painterResource(id = destinasi.photo),
             contentDescription = "First view",
             contentScale = ContentScale.Crop,
             modifier = modifier
@@ -57,22 +59,23 @@ fun HomeItem(
                 .clip(RoundedCornerShape(15.dp))
         )
             Box(
-                modifier = Modifier.offset( x = 0.dp, y = 160.dp)
+                modifier = Modifier.offset( x = 0.dp, y = 170.dp)
             ) {
-            Card(
+            OutlinedCard(
                 modifier = modifier
                     .width(300.dp)
-                    .height(140.dp),
+                    .height(120.dp),
                 elevation = CardDefaults.cardElevation(10.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = Color.White
                 )
             ) {
-                Box (
-                    contentAlignment = Alignment.Center,
-                    modifier = modifier.fillMaxSize()
-                ) {
-                    Column {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = modifier
+                            .width(300.dp)
+                            .height(130.dp)
+                    ) {
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
@@ -81,27 +84,30 @@ fun HomeItem(
                                 .padding(top = 10.dp)
                         ) {
                             Text(
-                                text = "Lorem",
-                                style = MaterialTheme.typography.titleSmall,
-                                maxLines = 7
+                                text = destinasi.kategori,
+                                color = MaterialTheme.colorScheme.primary,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.width(80.dp),
+                                maxLines = 1
                             )
-                            IconButton(onClick = { /*TODO*/ }) {
                                 Icon(
                                     imageVector = Icons.Outlined.BookmarkBorder,
-                                    contentDescription = "Star",
+                                    contentDescription = "Bookmark",
                                     modifier = Modifier
-                                        .size(60.dp)
+//                                        .clickable { if (Activity == true) {
+//                                        } }
+                                        .size(30.dp)
                                 )
-                            }
                         }
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = modifier
                                 .width(250.dp)
+                                .padding(top = 10.dp)
                         ) {
                             Text(
-                                text = "Lorem",
+                                text = destinasi.name,
                                 textAlign = TextAlign.Center,
                                 maxLines = 7
                             )
@@ -115,28 +121,24 @@ fun HomeItem(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = modifier
                                 .width(250.dp)
+                                .padding(top = 10.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.ShareLocation,
                                 contentDescription = "Star"
                             )
                             Text(
-                                text = "Lorem",
+                                text = destinasi.lokasi,
                                 maxLines = 7
                             )
-                            TextButton(
-                                onClick = {
-                                    if (onClick != null) {
-                                        onClick(  /*TODO*/)
-                                    }
-                                },
-                                modifier = modifier
-                            ) {
                                 Text(
-                                    "Hello Compose!",
+                                    "Selengkapnya",
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier
-                                        .size(120.dp, 20.dp)
+                                        .clickable { onItemClicked(destinasi.id)}
+                                        .size(120.dp, 25.dp)
+                                        .offset(x = 50.dp)
+                                        .clip(RoundedCornerShape(25.dp))
                                         .drawWithCache {
                                             val brush = Brush.linearGradient(
                                                 listOf(
@@ -156,17 +158,18 @@ fun HomeItem(
                         }
                     }
                 }
-
-            }
             }
         }
-    }
 
-    @Preview(showBackground = true)
-    @Composable
-    private fun HomeItemPrev() {
-        IndoventureAppTheme{
-            HomeItem( onClick = null )
-        }
-
+@Preview(showBackground = true)
+@Composable
+private fun Item() {
+    IndoventureAppTheme{
+        BerandaItem(
+            destinasi = Destinasi(1, "Candi Borobudur", "Budaya", "Jogja", R.drawable.a3),
+            onItemClicked = { id ->
+                println("Destinasi : $id")
+            }
+        )
     }
+}

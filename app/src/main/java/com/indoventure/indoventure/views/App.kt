@@ -48,6 +48,8 @@ fun App(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController()
 ) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
     val context = LocalContext.current
 
     Scaffold(
@@ -78,7 +80,7 @@ fun App(
             modifier = modifier.padding(contentPadding)
         ) {
             composable(Screen.Beranda.route) {
-                FirstScreen()
+                Beranda(navController)
             }
             composable(Screen.Suka.route) {
                 FirstScreen()
@@ -93,16 +95,15 @@ fun App(
                 FirstScreen()
             }
 
-
-//            composable(
-//                Screen.Detail.route + "/{animeId}",
-//                arguments = listOf(navArgument("animeId") { type = NavType.IntType })
-//            ) { navBackStackEntry ->
-//                DetailAnimeScreen(
-//                    navController = navController,
-//                    animeId = navBackStackEntry.arguments?.getInt("animeId")
-//                )
-//            }
+            composable(
+                Screen.Detail.route + "/{destinasiId}",
+                arguments = listOf(navArgument("destinasiId") { type = NavType.IntType })
+            ) { navBackStackEntry ->
+                DetailScreen(
+                    navController = navController,
+                    destinasiId = navBackStackEntry.arguments?.getInt("destinasiId")
+                )
+            }
         }
     }
 }
