@@ -1,34 +1,41 @@
 package com.indoventure.indoventure.views
 
+import android.icu.text.ListFormatter.Width
+import android.text.style.MetricAffectingSpan
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.AddLocation
 import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.BrowseGallery
-import androidx.compose.material.icons.filled.HeartBroken
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Topic
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.AddLocation
-import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemColors
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Color.Companion.Red
+import androidx.compose.ui.graphics.Color.Companion.White
+import androidx.compose.ui.graphics.Color.Companion.Yellow
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -40,6 +47,8 @@ import androidx.navigation.navArgument
 import com.indoventure.indoventure.navigation.NavigationItem
 import com.indoventure.indoventure.R
 import com.indoventure.indoventure.navigation.Screen
+
+
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -109,45 +118,51 @@ fun App(
 @Composable
 private fun BottomBar(
     navController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+
 ) {
     NavigationBar(
-        modifier = modifier
+  modifier = modifier, containerColor = NavigationBarDefaults.containerColor, contentColor = Color(0xFF0D3C6B)
     ) {
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = navBackStackEntry?.destination?.route
+
+
+
 
         val navigationItems = listOf(
             NavigationItem(
                 title = stringResource(id = R.string.menu_beranda),
                 icon = Icons.Outlined.Home,
-                screen = Screen.Beranda
+                screen = Screen.Beranda,
+
             ),
             NavigationItem(
                 title = stringResource(id = R.string.menu_suka),
-                icon = Icons.Default.HeartBroken,
-                screen = Screen.Suka
+                icon = Icons.Outlined.Favorite,
+                screen = Screen.Suka,
+
             ),
             NavigationItem(
                 title = stringResource(id = R.string.menu_tambah),
                 icon = Icons.Outlined.AddLocation,
-                screen = Screen.Tambah
+                screen = Screen.Tambah,
+
             ),
             NavigationItem(
                 title = stringResource(id = R.string.disimpan),
                 icon = Icons.Filled.BookmarkBorder,
-                screen = Screen.Akun
+                screen = Screen.Akun,
+
             ),
             NavigationItem(
                 title = stringResource(id = R.string.akun),
-                icon = Icons.Outlined.AccountCircle,
-                screen = Screen.Disimpan
+                icon = Icons.Outlined.AccountCircle ,
+                screen = Screen.Disimpan,
             ),
         )
         navigationItems.map { item ->
-            NavigationBarItem(
-                selected = currentRoute == item.screen.route,
-                onClick = {
+            NavigationBarItem(selected = currentRoute == item.screen.route, onClick = {
                     navController.navigate(item.screen.route) {
                         popUpTo(navController.graph.findStartDestination().id) {
                             saveState = true
@@ -155,13 +170,22 @@ private fun BottomBar(
                         restoreState = true
                         launchSingleTop = true
                     }
-                },
-                icon = { Icon(imageVector = item.icon, contentDescription = item.title) },
-                label = { Text(text = item.title) }
-            )
+                }, icon = {
+                    Icon(
+                        imageVector = item.icon,
+                        contentDescription = item.title,
+                        modifier = Modifier
+                            .border(
+                                border = BorderStroke(width = 2.dp, Color(0xFF1064EA)),
+                                shape = RoundedCornerShape(100.dp)
+                            )
+                            .padding(5.dp)
+                    )
+                }, label = { Text(text = item.title) })
         }
     }
 }
+
 
 @Preview(showBackground = true)
 @Composable
