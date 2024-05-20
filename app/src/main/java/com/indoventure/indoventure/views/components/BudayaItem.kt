@@ -1,7 +1,6 @@
 package com.indoventure.indoventure.views.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,20 +12,14 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.StarBorder
-import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,26 +31,27 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.indoventure.indoventure.R
 import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
-import org.w3c.dom.Text
 
 @Composable
 fun BudayaItem(
     destinasi: Destinasi,
-    onItemClicked: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onItemClicked: (Int) -> Unit
     ) {
         Box(
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.padding(horizontal = 20.dp)
         ) {
             Card(
                 modifier = modifier
-                    .width(300.dp)
-                    .height(345.dp),
+                    .width(160.dp)
+                    .height(180.dp),
                 elevation = CardDefaults.cardElevation(10.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = Color.White
@@ -65,46 +59,45 @@ fun BudayaItem(
             ) {
                 Card(
                     modifier = modifier
-                        .width(300.dp)
-                        .height(310.dp)
-                        .padding(horizontal = 20.dp, vertical = 10.dp),
+                        .width(160.dp)
+                        .height(160.dp)
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
                     elevation = CardDefaults.cardElevation(10.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = Color.White
                     )
                 ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
+                    Column {
                         Image(
-                            painter = painterResource(id = R.drawable.firstview),
+                            painter = painterResource(id = destinasi.photo),
                             contentDescription = "First view",
                             contentScale = ContentScale.Crop,
                             modifier = modifier
-                                .size(300.dp, 200.dp)
+                                .size(160.dp, 110.dp)
                                 .clip(RoundedCornerShape(15.dp, 15.dp, 0.dp, 0.dp))
                         )
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             modifier = modifier
-                                .width(250.dp)
-                                .padding(start = 10.dp, top = 10.dp)
+                                .width(160.dp)
                         ) {
                             Text(
-                                text = "Lorem",
-                                style = MaterialTheme.typography.titleSmall,
-                                maxLines = 7
+                                text = destinasi.kategori,
+                                color = MaterialTheme.colorScheme.primary,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.width(80.dp),
+                                maxLines = 1
                             )
                         }
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = modifier
-                                .width(250.dp)
-                                .padding(start = 10.dp)
+                                .width(160.dp)
+//                                .padding(start = 10.dp)
                         ) {
                             Text(
-                                text = "Lorem",
+                                text = destinasi.name,
                                 textAlign = TextAlign.Center,
                                 maxLines = 7
                             )
@@ -113,7 +106,6 @@ fun BudayaItem(
                                         contentDescription = "Star",
                                         modifier = Modifier
                                             .size(60.dp)
-                                            .offset(x = 0.dp, y = -3.dp)
                                     )
                             }
                         }
@@ -122,14 +114,14 @@ fun BudayaItem(
                 Row(
                     horizontalArrangement = Arrangement.End,
                     modifier = modifier
-                        .width(290.dp)
+                        .width(160.dp)
+                        .clickable { onItemClicked(destinasi.id)}
                 ) {
                         Text(
                             "Selengkapnya",
                             textAlign = TextAlign.Center,
                             modifier = Modifier
-                                .clickable { onItemClicked(destinasi.id)}
-                                .size(120.dp, 25.dp)
+                                .size(80.dp, 25.dp)
                                 .clip(RoundedCornerShape(15.dp))
                                 .drawWithCache {
                                     val brush = Brush.linearGradient(
@@ -155,7 +147,7 @@ fun BudayaItem(
     @Composable
     private fun RekomendasiPrev() {
         IndoventureAppTheme{
-            BudayaItem( destinasi = Destinasi(1, "Candi Borobudur", "Budaya", "Jogja", R.drawable.a3),
+            BudayaItem( destinasi = Destinasi(1, "Candi Borobudur", "Budaya", "", R.drawable.a3),
                 onItemClicked = { id ->
                     println("Destinasi : $id")
                 })

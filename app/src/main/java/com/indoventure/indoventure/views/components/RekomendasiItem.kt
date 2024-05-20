@@ -1,23 +1,17 @@
 package com.indoventure.indoventure.views.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.outlined.ShareLocation
 import androidx.compose.material3.Card
@@ -26,24 +20,19 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import com.indoventure.indoventure.R
 import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
@@ -52,13 +41,13 @@ import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 @Composable
 fun RekomendasiItem(
     destinasi: Destinasi,
-    onItemClicked: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onItemClicked: (Int) -> Unit
     ) {
     Card(
         modifier = modifier
-                    .width(300.dp)
-                    .height(320.dp),
+                    .width(320.dp)
+                    .height(250.dp),
                 elevation = CardDefaults.cardElevation(10.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = Color.White
@@ -68,11 +57,11 @@ fun RekomendasiItem(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
             Image(
-                painter = painterResource(id = R.drawable.firstview),
+                painter = painterResource(id = destinasi.photo),
                 contentDescription = "First view",
                 contentScale = ContentScale.Crop,
                 modifier = modifier
-                    .size(300.dp, 200.dp)
+                    .size(320.dp, 180.dp)
                     .clip(RoundedCornerShape(15.dp, 15.dp, 0.dp, 0.dp))
             )
             Row(
@@ -82,7 +71,7 @@ fun RekomendasiItem(
                     .padding(top = 10.dp)
             ) {
                 Text(
-                    text = "Lorem",
+                    text = destinasi.kategori,
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 7
                 )
@@ -96,16 +85,16 @@ fun RekomendasiItem(
                     .padding(top = 10.dp)
             ) {
                 Text(
-                    text = "Lorem",
+                    text = destinasi.name,
                     textAlign = TextAlign.Center,
                     maxLines = 7
                 )
                     Text(
-                        "Hello Compose!",
+                        "Selengkapnya",
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .clickable { onItemClicked(destinasi.id)}
-                            .size(150.dp, 20.dp)
+                            .size(150.dp, 25.dp)
                             .offset( x = 20.dp)
                             .clip(RoundedCornerShape(15.dp))
                             .drawWithCache {
@@ -132,7 +121,7 @@ fun RekomendasiItem(
             ) {
                 Icon(imageVector = Icons.Outlined.ShareLocation, contentDescription = "Star")
                 Text(
-                    text = "Lorem",
+                    text = destinasi.lokasi,
                     maxLines = 7
                 )
                 }
