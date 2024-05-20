@@ -49,8 +49,6 @@ fun App(
     navController: NavHostController = rememberNavController()
 ) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry?.destination?.route
-    val context = LocalContext.current
 
     Scaffold(
         topBar = {
@@ -83,7 +81,7 @@ fun App(
                 Beranda(navController)
             }
             composable(Screen.Suka.route) {
-                FirstScreen()
+                Budaya(navController)
             }
             composable(Screen.Tambah.route) {
                 FirstScreen()

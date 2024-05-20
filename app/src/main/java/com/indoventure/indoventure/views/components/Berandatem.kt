@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -17,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ShareLocation
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -120,6 +118,7 @@ fun BerandaItem(
                             horizontalArrangement = Arrangement.Start,
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = modifier
+                                .clickable { onItemClicked(destinasi.id)}
                                 .width(250.dp)
                                 .padding(top = 10.dp)
                         ) {
@@ -135,7 +134,6 @@ fun BerandaItem(
                                     "Selengkapnya",
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier
-                                        .clickable { onItemClicked(destinasi.id)}
                                         .size(120.dp, 25.dp)
                                         .offset(x = 50.dp)
                                         .clip(RoundedCornerShape(25.dp))
