@@ -128,7 +128,9 @@ fun BerandaItem(
                             )
                             Text(
                                 text = destinasi.lokasi,
-                                maxLines = 7
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.width(60.dp),
+                                maxLines = 1
                             )
                                 Text(
                                     "Selengkapnya",

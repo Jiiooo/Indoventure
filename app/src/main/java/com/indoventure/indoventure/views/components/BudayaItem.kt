@@ -46,11 +46,11 @@ fun BudayaItem(
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.padding(horizontal = 20.dp)
+            modifier = Modifier.padding(horizontal = 10.dp)
         ) {
             Card(
                 modifier = modifier
-                    .width(160.dp)
+                    .width(180.dp)
                     .height(180.dp),
                 elevation = CardDefaults.cardElevation(10.dp),
                 colors = CardDefaults.cardColors(
@@ -59,9 +59,9 @@ fun BudayaItem(
             ) {
                 Card(
                     modifier = modifier
-                        .width(160.dp)
+                        .width(180.dp)
                         .height(160.dp)
-                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                        .padding(horizontal = 8.dp, vertical = 8.dp),
                     elevation = CardDefaults.cardElevation(10.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = Color.White
@@ -73,7 +73,7 @@ fun BudayaItem(
                             contentDescription = "First view",
                             contentScale = ContentScale.Crop,
                             modifier = modifier
-                                .size(160.dp, 110.dp)
+                                .size(180.dp, 110.dp)
                                 .clip(RoundedCornerShape(15.dp, 15.dp, 0.dp, 0.dp))
                         )
                         Row(
