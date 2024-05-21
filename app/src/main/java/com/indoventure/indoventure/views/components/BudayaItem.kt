@@ -74,7 +74,6 @@ fun BudayaItem(
                             contentScale = ContentScale.Crop,
                             modifier = modifier
                                 .size(180.dp, 110.dp)
-                                .clip(RoundedCornerShape(15.dp, 15.dp, 0.dp, 0.dp))
                         )
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,

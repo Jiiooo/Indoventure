@@ -1,13 +1,20 @@
 package com.indoventure.indoventure.views
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -15,50 +22,180 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.indoventure.indoventure.R
+import com.indoventure.indoventure.navigation.Screen
 
 @Composable
-fun FirstScreen(
-    modifier: Modifier = Modifier
-){
-    Column (
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.fillMaxWidth()
-    ){
-        Image(
-            painter = painterResource(id = R.drawable.firstview),
-            contentDescription = "First view",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .size(500.dp, 330.dp)
-                .clip(RoundedCornerShape(0.dp, 0.dp, 200.dp, 200.dp))
-        )
-        Text(
-            text = "Platform digital yang menyediakan informasi lengkap dan terperinci tentang destinasi wisata terpencil. Platform ini akan menjadi sumber informasi utama bagi wisatawan yang ingin menjelajahi tempat-tempat alami yang belum banyak diketahui orang.",
-            style = MaterialTheme.typography.titleSmall,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .width(300.dp)
-                .padding(0.dp, 50.dp),
-            maxLines = 7
-        )
-        Button(onClick = { /*TODO*/ }) {
-            Text(text = "Masuk Sabagai Tamu")
+fun FirstScreen(){
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = Screen.First.route){
+        composable("First"){
+            First(navController = navController)
         }
-        OutlinedButton(onClick = { /*TODO*/ }) {
-            Text(text = "Daftar")
+        composable("Beranda"){
+            Beranda(navController = navController)
+        }
+        composable("Budaya"){
+            Budaya(navController = navController)
         }
     }
 }
-
-@Preview(showBackground = true)
 @Composable
-private fun FirstScreenPrev() {
-    FirstScreen()
+fun First(navController: NavController) {
+    val modifier = Modifier
+    Box(
+        modifier = modifier.fillMaxSize()
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.a3),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.fillMaxSize()
+        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Top,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 24.dp)
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .padding(horizontal = 24.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.indoventure_rounded),
+                    contentDescription = null,
+                )
+                Image(
+                    painter = painterResource(id = R.drawable.indoventure),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .width(180.dp)
+                )
+            }
+            Card(
+                modifier = modifier
+                    .width(360.dp)
+                    .height(540.dp)
+                    .padding(top = 180.dp)
+                    .clip(RoundedCornerShape(40.dp)),
+                elevation = CardDefaults.cardElevation(10.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White
+                )
+            )
+            {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Bottom,
+                    modifier = Modifier.padding(20.dp)
+                ) {
+                    Text(
+                        text = "-----",
+                        style = TextStyle(
+                            textAlign = TextAlign.Center,
+                            fontSize = 25.sp,
+                            fontWeight = FontWeight(900),
+                            color = Color.Black
+                        ),
+                        modifier = Modifier
+                            .width(250.dp),
+                        maxLines = 2
+                    )
+                    Text(
+                        text = "Selamat datang di indoventure",
+                        style = TextStyle(
+                            textAlign = TextAlign.Center,
+                            fontSize = 32.sp,
+                            fontWeight = FontWeight(900),
+                            color = Color.Blue
+                        ),
+                        modifier = Modifier
+                            .width(250.dp)
+                            .padding(0.dp, 5.dp),
+                        maxLines = 2
+                    )
+                    Text(
+                        text = "Sumber Informasi Destinasi Wisata Terpencil",
+                        style = TextStyle(
+                            textAlign = TextAlign.Center,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight(300),
+                            color = Color.Black
+                        ),
+                        modifier = Modifier
+                            .width(250.dp)
+                            .padding(0.dp, 10.dp),
+                        maxLines = 7
+                    )
+                    Button(
+                        onClick = { navController.navigate("Budaya") },
+                        shape = MaterialTheme.shapes.large,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFF7C9A92)
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                    ) {
+                        Text(
+                            text = "Login",
+                            style = TextStyle(
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight(500),
+                                color = Color.White
+                            )
+                        )
+                    }
+                    Text(
+                        text = "--atau--",
+                        style = TextStyle(
+                            textAlign = TextAlign.Center,
+                            fontSize = 25.sp,
+                            fontWeight = FontWeight(900),
+                            color = Color.Black
+                        ),
+                        modifier = Modifier
+                            .width(250.dp)
+                            .padding(0.dp, 5.dp),
+                        maxLines = 2
+                    )
+                    OutlinedButton(
+                        onClick = { navController.navigate("Beranda") },
+                        shape = MaterialTheme.shapes.large,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFF7C9A92)
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                    ) {
+                        Text(
+                            text = "Masuk sebagai tamu",
+                            style = TextStyle(
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight(500),
+                                color = Color.White
+                            )
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
