@@ -73,4 +73,5 @@ dependencies {
     implementation(libs.coil.compose)
     implementation (libs.androidx.graphics.shapes)
 
+    implementation (libs.accompanist.pager)
 }

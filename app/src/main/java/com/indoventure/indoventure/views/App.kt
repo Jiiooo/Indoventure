@@ -1,58 +1,35 @@
 package com.indoventure.indoventure.views
 
 import android.annotation.SuppressLint
-import android.icu.text.ListFormatter.Width
-import android.text.style.MetricAffectingSpan
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.AddLocation
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material3.Divider
-import androidx.compose.material3.DrawerState
-import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.ModalDrawerSheet
-import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemColors
-import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Color.Companion.Red
-import androidx.compose.ui.graphics.Color.Companion.White
-import androidx.compose.ui.graphics.Color.Companion.Yellow
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -67,7 +44,6 @@ import androidx.navigation.navArgument
 import com.indoventure.indoventure.navigation.NavigationItem
 import com.indoventure.indoventure.R
 import com.indoventure.indoventure.navigation.Screen
-import kotlinx.coroutines.launch
 
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -96,19 +72,20 @@ fun App(
                         expanded = showMenu.value,
                         onDismissRequest = { showMenu.value = false }) {
                         DropdownMenuItem(
-                            text = { Text(text = "Gatau1") },
+                            text = { Text(text = "Situs Budaya") },
+                            onClick = { /*TODO*/ },
+                            trailingIcon = {Icons.Default.Home}
+                        )
+                        DropdownMenuItem(
+                            text = { Text(text = "Cagar Alam") },
                             onClick = { /*TODO*/ }
                         )
                         DropdownMenuItem(
-                            text = { Text(text = "Gatau2") },
+                            text = { Text(text = "Pantai") },
                             onClick = { /*TODO*/ }
                         )
                         DropdownMenuItem(
-                            text = { Text(text = "Gatau3") },
-                            onClick = { /*TODO*/ }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(text = "Gatau4") },
+                            text = { Text(text = "Wisata Religi") },
                             onClick = { /*TODO*/ }
                         )
                     }
@@ -132,13 +109,7 @@ fun App(
                 Budaya(navController)
             }
             composable(Screen.Tambah.route) {
-                FirstScreen()
-            }
-            composable(Screen.Disimpan.route) {
-                FirstScreen()
-            }
-            composable(Screen.Akun.route) {
-                FirstScreen()
+                Budaya(navController)
             }
 
             composable(

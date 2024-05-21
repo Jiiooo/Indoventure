@@ -1,6 +1,7 @@
 package com.indoventure.indoventure.navigation
 
 sealed class Screen (val route: String){
+    data object App : Screen("App")
     data object Beranda : Screen("Beranda")
     data object Suka: Screen("Suka")
     data object Tambah: Screen("Tambah")
@@ -8,4 +9,5 @@ sealed class Screen (val route: String){
     data object Akun: Screen("Akun")
     data object Detail:Screen("Detail")
     data object Budaya:Screen("Budaya")
+    data object First:Screen("First")
 }
