@@ -10,4 +10,9 @@ sealed class Screen (val route: String){
     data object Detail:Screen("Detail")
     data object Budaya:Screen("Budaya")
     data object First:Screen("First")
+    data object SignUpScreen:Screen("SignUo")
+    data object PrivacyScreen:Screen("Privacy")
+    data object PolicyScreen:Screen("Policy")
+    data object MyNavigation:Screen("Policy")
+
 }

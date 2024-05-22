@@ -31,14 +31,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navigation
 import com.indoventure.indoventure.R
+import com.indoventure.indoventure.navigation.MyNavigation
+import com.indoventure.indoventure.navigation.Route
 import com.indoventure.indoventure.navigation.Screen
+import com.indoventure.indoventure.views.screenlogin.login.LoginScreen
+import com.indoventure.indoventure.views.screenlogin.signup.PolicyScreen
+import com.indoventure.indoventure.views.screenlogin.signup.PricacyScreen
+import com.indoventure.indoventure.views.screenlogin.signup.SignUpScreen
 
 @Composable
-fun FirstScreen(){
+fun FirstScreen(navHostController: NavHostController){
     val navController = rememberNavController()
 
     NavHost(navController = navController, startDestination = Screen.First.route){
@@ -48,9 +57,81 @@ fun FirstScreen(){
         composable("Beranda"){
             Beranda(navController = navController)
         }
-        composable("Budaya"){
-            Budaya(navController = navController)
+        composable("MyNavigation"){
+            MyNavigation(navController)
         }
+        navigation(startDestination = Route.LoginScreen().name, route = "login_flow") {
+            composable(route = Route.LoginScreen().name) {
+                LoginScreen(
+                    onLoginClick = {
+                        navHostController.navigate(
+                            Route.HomeScreen().name
+                        ) {
+                            popUpTo(route = "login_flow")
+                        }
+                    },
+                    onSignUpClick = {
+                        navHostController.navigateToSingleTop(
+                            Route.SignUpScreen().name
+                        )
+                    }
+                )
+            }
+            composable(route = Route.SignUpScreen().name) {
+                SignUpScreen(
+                    onSignUpClick = {
+                        navHostController.navigate(
+                            Route.HomeScreen().name
+                        ){
+                            popUpTo("login_flow")
+                        }
+                    },
+                    onLoginClick = {
+                        navHostController.navigateToSingleTop(
+                            Route.LoginScreen().name
+                        )
+                    },
+                    onPrivacyClick = {
+                        navHostController.navigate(
+                            Route.PrivacyScreen().name
+                        ){
+                            launchSingleTop = true
+                        }
+                    },
+                    onPolicyClick = {
+                        navHostController.navigate(
+                            Route.PolicyScreen().name
+                        ){
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+            composable(route = Route.PolicyScreen().name) {
+                PolicyScreen {
+                    navHostController.navigateUp()
+                }
+            }
+            composable(route = Route.PrivacyScreen().name) {
+                PricacyScreen {
+                    navHostController.navigateUp()
+
+                }
+            }
+        }
+        composable(Screen.App.route) {
+            App()
+        }
+    }
+}
+
+fun NavController.navigateToSingleTop(route: String) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = true
     }
 }
 @Composable
@@ -144,7 +225,7 @@ fun First(navController: NavController) {
                         maxLines = 7
                     )
                     Button(
-                        onClick = { navController.navigate("Budaya") },
+                        onClick = { navController.navigate("login_flow") },
                         shape = MaterialTheme.shapes.large,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF7C9A92)
