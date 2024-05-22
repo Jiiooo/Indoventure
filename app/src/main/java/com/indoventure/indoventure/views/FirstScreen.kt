@@ -123,7 +123,7 @@ fun First(navController: NavController) {
                             textAlign = TextAlign.Center,
                             fontSize = 32.sp,
                             fontWeight = FontWeight(900),
-                            color = Color.Blue
+                            color = Color(0xFF0D3C6B)
                         ),
                         modifier = Modifier
                             .width(250.dp)
@@ -136,7 +136,7 @@ fun First(navController: NavController) {
                             textAlign = TextAlign.Center,
                             fontSize = 15.sp,
                             fontWeight = FontWeight(300),
-                            color = Color.Black
+                            color = Color(0xFF496989)
                         ),
                         modifier = Modifier
                             .width(250.dp)
@@ -147,7 +147,7 @@ fun First(navController: NavController) {
                         onClick = { navController.navigate("Budaya") },
                         shape = MaterialTheme.shapes.large,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF7C9A92)
+                            containerColor = Color(0xFF056D8A)
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -163,12 +163,12 @@ fun First(navController: NavController) {
                         )
                     }
                     Text(
-                        text = "--atau--",
+                        text = "--Atau--",
                         style = TextStyle(
                             textAlign = TextAlign.Center,
                             fontSize = 25.sp,
                             fontWeight = FontWeight(900),
-                            color = Color.Black
+                            color = Color(0xFF606060)
                         ),
                         modifier = Modifier
                             .width(250.dp)
@@ -176,10 +176,10 @@ fun First(navController: NavController) {
                         maxLines = 2
                     )
                     OutlinedButton(
-                        onClick = { navController.navigate("Beranda") },
+                        onClick = { navController.navigate("App") },
                         shape = MaterialTheme.shapes.large,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF7C9A92)
+                            containerColor = Color(0xFF6B6A6A)
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
