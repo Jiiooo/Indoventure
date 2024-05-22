@@ -1,23 +1,16 @@
 package com.indoventure.indoventure.views
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Accessibility
-import androidx.compose.material.icons.filled.AddLocation
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ExitToApp
-import androidx.compose.material.icons.filled.HeartBroken
-import androidx.compose.material.icons.filled.HelpOutline
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,21 +18,26 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen() {
+fun ProfileScreen(
+
+) {
     var notificationEnabled by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("NOT FOR HANOM") },
+                title = { Text("") },
                 navigationIcon = {
                     IconButton(onClick = { /* Handle back navigation */ }) {
-                        Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back")
+                        Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBackIos, contentDescription = "Back")
                     }
                 },
             )
@@ -49,14 +47,13 @@ fun ProfileScreen() {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .background(Color(0xFFF0F0F0))
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = 38.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Spacer(modifier = Modifier.height(16.dp))
                 // Profile Picture and Account Name
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
+                Column(
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(16.dp)
@@ -79,14 +76,14 @@ fun ProfileScreen() {
 
                 // Account Button
                 SettingItem(
-                    icon = Icons.Filled.Accessibility,
+                    icon = Icons.Default.AccountCircle,
                     title = "Akun Saya",
                     onClick = { /* Handle Account Click */ }
                 )
 
                 // Notification Switch
                 SettingItem(
-                    icon = Icons.Filled.Accessibility,
+                    icon = Icons.Filled.Notifications,
                     title = "Notifikasi",
                     trailingContent = {
                         Switch(
@@ -98,21 +95,21 @@ fun ProfileScreen() {
 
                 // Language Setting
                 SettingItem(
-                    icon = Icons.Default.AddLocation,
+                    icon = Icons.Default.Language,
                     title = "Bahasa",
                     onClick = { /* Handle Language Click */ }
                 )
 
                 // Help
                 SettingItem(
-                    icon = Icons.Default.HelpOutline,
+                    icon = Icons.AutoMirrored.Filled.HelpOutline,
                     title = "Bantuan",
                     onClick = { /* Handle Help Click */ }
                 )
 
                 // Logout
                 SettingItem(
-                    icon = Icons.Default.ExitToApp,
+                    icon = Icons.AutoMirrored.Filled.ExitToApp,
                     title = "Keluar",
                     onClick = { /* Handle Logout Click */ }
                 )
@@ -138,7 +135,7 @@ fun SettingItem(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                imageVector = Icons.Default.HeartBroken,
+                imageVector = icon,
                 contentDescription = title,
                 modifier = Modifier.size(24.dp)
             )
@@ -147,4 +144,10 @@ fun SettingItem(
         }
         trailingContent?.invoke()
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ProfileScreenPrev() {
+    ProfileScreen()
 }
