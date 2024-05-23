@@ -33,10 +33,7 @@ fun Beranda(
     modifier: Modifier = Modifier,
     desti: List<Destinasi> = DummyData.ListDestinasi,
 ) {
-
     Scaffold(
-        topBar = {},
-        bottomBar = {  },
         modifier = modifier
     ) {
         LazyColumn(

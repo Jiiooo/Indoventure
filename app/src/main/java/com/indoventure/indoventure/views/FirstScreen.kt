@@ -54,12 +54,6 @@ fun FirstScreen(navHostController: NavHostController){
         composable("First"){
             First(navController = navController)
         }
-        composable("Beranda"){
-            Beranda(navController = navController)
-        }
-        composable("MyNavigation"){
-            MyNavigation(navController)
-        }
         navigation(startDestination = Route.LoginScreen().name, route = "login_flow") {
             composable(route = Route.LoginScreen().name) {
                 LoginScreen(
