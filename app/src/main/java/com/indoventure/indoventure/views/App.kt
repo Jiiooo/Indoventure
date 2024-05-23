@@ -112,6 +112,9 @@ fun App(
             composable(Screen.Tambah.route) {
                 Budaya(navController)
             }
+            composable(Screen.Akun.route) {
+                ProfileScreen()
+            }
 
             composable(
                 Screen.Detail.route + "/{destinasiId}",
@@ -163,13 +166,13 @@ private fun BottomBar(
             NavigationItem(
                 title = stringResource(id = R.string.disimpan),
                 icon = Icons.Filled.BookmarkBorder,
-                screen = Screen.Akun,
+                screen = Screen.Disimpan,
 
             ),
             NavigationItem(
                 title = stringResource(id = R.string.akun),
                 icon = Icons.Outlined.AccountCircle ,
-                screen = Screen.Disimpan,
+                screen = Screen.Akun,
             ),
         )
         navigationItems.map { item ->
