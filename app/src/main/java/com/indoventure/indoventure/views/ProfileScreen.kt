@@ -1,0 +1,153 @@
+package com.indoventure.indoventure.views
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ProfileScreen(
+
+) {
+    var notificationEnabled by remember { mutableStateOf(false) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("") },
+                navigationIcon = {
+                    IconButton(onClick = { /* Handle back navigation */ }) {
+                        Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBackIos, contentDescription = "Back")
+                    }
+                },
+            )
+        },
+        content = { paddingValues ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .padding(horizontal = 38.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                // Profile Picture and Account Name
+                Column(
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(72.dp)
+                            .clip(CircleShape)
+                            .background(Color.Gray)
+                    ) {
+                        // Image Composable to load image (if any)
+                    }
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Text(
+                        text = "NOT FOR HANOM",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                // Account Button
+                SettingItem(
+                    icon = Icons.Default.AccountCircle,
+                    title = "Akun Saya",
+                    onClick = { /* Handle Account Click */ }
+                )
+
+                // Notification Switch
+                SettingItem(
+                    icon = Icons.Filled.Notifications,
+                    title = "Notifikasi",
+                    trailingContent = {
+                        Switch(
+                            checked = notificationEnabled,
+                            onCheckedChange = { notificationEnabled = it }
+                        )
+                    }
+                )
+
+                // Language Setting
+                SettingItem(
+                    icon = Icons.Default.Language,
+                    title = "Bahasa",
+                    onClick = { /* Handle Language Click */ }
+                )
+
+                // Help
+                SettingItem(
+                    icon = Icons.AutoMirrored.Filled.HelpOutline,
+                    title = "Bantuan",
+                    onClick = { /* Handle Help Click */ }
+                )
+
+                // Logout
+                SettingItem(
+                    icon = Icons.AutoMirrored.Filled.ExitToApp,
+                    title = "Keluar",
+                    onClick = { /* Handle Logout Click */ }
+                )
+            }
+        }
+    )
+}
+
+@Composable
+fun SettingItem(
+    icon: ImageVector,
+    title: String,
+    trailingContent: @Composable (() -> Unit)? = null,
+    onClick: (() -> Unit)? = null
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick != null) { onClick?.invoke() }
+            .padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = icon,
+                contentDescription = title,
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            Text(text = title, fontSize = 16.sp)
+        }
+        trailingContent?.invoke()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ProfileScreenPrev() {
+    ProfileScreen()
+}
