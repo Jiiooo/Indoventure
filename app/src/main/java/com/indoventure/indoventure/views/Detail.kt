@@ -2,38 +2,59 @@ package com.indoventure.indoventure.views
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.outlined.ShareLocation
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarColors
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -74,25 +95,9 @@ fun DetailContent(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = "Detail"
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Arrow Back"
-                        )
-                    }
-                }
-            )
-        }
-    ) {
+    var showBottomSheet by remember { mutableStateOf(true) }
+    var showBottomSheet1 by remember { mutableStateOf(false) }
+
         Box(
             modifier = modifier.fillMaxSize()
         ) {
@@ -102,84 +107,98 @@ fun DetailContent(
                     .build(),
                 contentDescription = null,
                 contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize()
-            )
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Bottom,
                 modifier = Modifier
+                .fillMaxWidth()
+                    .height(450.dp)
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .width(500.dp)
+                    .height(100.dp)
+                    .padding(20.dp)
             ) {
-                Card(
-                    modifier = modifier
-                        .fillMaxWidth()
-                        .height(540.dp)
-                        .padding(top = 180.dp)
-                        .clip(RoundedCornerShape(40.dp)),
-                    elevation = CardDefaults.cardElevation(10.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = Color.White
+                IconButton(onClick = onBackClick) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Arrow Back",
+                        modifier = Modifier
+                            .size(35.dp),
+                    )
+                }
+                Text(
+                    text = "Detail",
+                    style = TextStyle(
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight(500),
+                        color = Color.White
                     )
                 )
-                {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Bottom,
-                        modifier = Modifier.padding(20.dp)
+            }
+            Card(
+                modifier = modifier
+                    .fillMaxWidth()
+                    .height(500.dp)
+                    .padding(top = 370.dp),
+                elevation = CardDefaults.cardElevation(10.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White
+                )
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = modifier
+                            .width(250.dp)
+                            .padding(top = 10.dp)
                     ) {
                         Text(
-                            text = "-----",
-                            style = TextStyle(
-                                textAlign = TextAlign.Center,
-                                fontSize = 25.sp,
-                                fontWeight = FontWeight(900),
-                                color = Color.Black
-                            ),
-                            modifier = Modifier
-                                .width(250.dp),
-                            maxLines = 2
-                        )
-                        Text(
-                            text = "${destinasiList[0].name}",
-                            style = TextStyle(
-                                textAlign = TextAlign.Center,
-                                fontSize = 32.sp,
-                                fontWeight = FontWeight(900),
-                                color = Color(0xFF0D3C6B)
-                            ),
-                            modifier = Modifier
-                                .width(250.dp)
-                                .padding(0.dp, 5.dp),
-                            maxLines = 2
-                        )
-                        Text(
-                            text = "${destinasiList[0].lokasi}",
-                            style = TextStyle(
-                                textAlign = TextAlign.Center,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight(300),
-                                color = Color(0xFF496989)
-                            ),
-                            modifier = Modifier
-                                .width(250.dp)
-                                .padding(0.dp, 10.dp),
+                            text = "",
+                            style = MaterialTheme.typography.titleSmall,
                             maxLines = 7
                         )
-                        Text(
-                            text = "${destinasiList[0].kategori}",
-                            style = TextStyle(
-                                textAlign = TextAlign.Center,
-                                fontSize = 25.sp,
-                                fontWeight = FontWeight(900),
-                                color = Color(0xFF606060)
-                            ),
-                            modifier = Modifier
-                                .width(250.dp)
-                                .padding(0.dp, 5.dp),
-                            maxLines = 2
-                        )
+                    }
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceAround,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(100.dp)
+                ) {
+                    TextButton(onClick = { showBottomSheet = true  }) {
+                        Text(text = "Detail")
+                    }
+                    TextButton(onClick = { showBottomSheet = true  }) {
+                        Text(text = "Lokasi")
+                    }
+                    TextButton(onClick = { showBottomSheet = true  }) {
+                        Text(text = "Ulasan")
+                    }
+
+                }
+                if (showBottomSheet) {
+                    ModalBottomSheet(
+                        onDismissRequest = { showBottomSheet = false },
+                        modifier = modifier
+                            .fillMaxWidth()
+                            .height(300.dp),
+                    ) {
+                        Text(text = "${destinasiList[0].name}")
+                    }
+                }
+                if (showBottomSheet1) {
+                    ModalBottomSheet(
+                        onDismissRequest = { showBottomSheet1 = false },
+                        modifier = modifier
+                            .fillMaxWidth()
+                            .height(500.dp),
+                    ) {
+                        Text(text = "${destinasiList[0].id}")
                     }
                 }
             }
         }
     }
-}
