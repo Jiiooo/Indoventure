@@ -1,4 +1,4 @@
-package com.indoventure.indoventure.views.screenlogin.signup
+package com.indoventure.indoventure.views.componentslogin.signup
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,10 +10,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
-fun PolicyScreen(onBtnClick: () -> Unit) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+fun PricacyScreen(onBtnClick:() -> Unit){
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center){
         Column {
-            Text("Policy Screen")
+            Text("Privacy Screen")
             Button(onClick = onBtnClick) {
                 Text("Finish")
             }

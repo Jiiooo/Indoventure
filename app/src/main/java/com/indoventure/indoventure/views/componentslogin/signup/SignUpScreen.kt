@@ -1,11 +1,10 @@
-package com.indoventure.indoventure.views.screenlogin.signup
+package com.indoventure.indoventure.views.componentslogin.signup
 
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -29,12 +28,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
-import com.indoventure.indoventure.views.screenlogin.login.defaultPadding
-import com.indoventure.indoventure.views.screenlogin.components.HeaderText
-import com.indoventure.indoventure.views.screenlogin.components.LoginTextField
+import com.indoventure.indoventure.views.componentslogin.login.defaultPadding
+import com.indoventure.indoventure.views.componentslogin.components.HeaderText
+import com.indoventure.indoventure.views.componentslogin.components.LoginTextField
 
 @Composable
 fun SignUpScreen(

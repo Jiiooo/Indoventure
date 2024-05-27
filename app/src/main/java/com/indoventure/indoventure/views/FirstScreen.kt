@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -28,7 +27,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -39,13 +37,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
 import com.indoventure.indoventure.R
-import com.indoventure.indoventure.navigation.MyNavigation
-import com.indoventure.indoventure.navigation.Route
+import com.indoventure.indoventure.views.componentslogin.route.Route
 import com.indoventure.indoventure.navigation.Screen
-import com.indoventure.indoventure.views.screenlogin.login.LoginScreen
-import com.indoventure.indoventure.views.screenlogin.signup.PolicyScreen
-import com.indoventure.indoventure.views.screenlogin.signup.PricacyScreen
-import com.indoventure.indoventure.views.screenlogin.signup.SignUpScreen
+import com.indoventure.indoventure.views.componentslogin.login.LoginScreen
+import com.indoventure.indoventure.views.componentslogin.signup.PolicyScreen
+import com.indoventure.indoventure.views.componentslogin.signup.PricacyScreen
+import com.indoventure.indoventure.views.componentslogin.signup.SignUpScreen
 
 @Composable
 fun FirstScreen(navHostController: NavHostController){
@@ -55,14 +52,14 @@ fun FirstScreen(navHostController: NavHostController){
         composable("First"){
             First(navController = navController)
         }
-        navigation(startDestination = Route.LoginScreen().name, route = "login_flow") {
-            composable(route = Route.LoginScreen().name) {
+        navigation(startDestination = Route.Login().name, route = "login_flow") {
+            composable(route = Route.Login().name) {
                 LoginScreen(
                     onLoginClick = {
                         navHostController.navigate(
-                            Route.HomeScreen().name
+                            Route.App().name
                         ) {
-                            popUpTo(route = "login_flow")
+                            popUpTo(route = "App")
                         }
                     },
                     onSignUpClick = {
@@ -76,14 +73,14 @@ fun FirstScreen(navHostController: NavHostController){
                 SignUpScreen(
                     onSignUpClick = {
                         navHostController.navigate(
-                            Route.HomeScreen().name
+                            Route.App().name
                         ){
-                            popUpTo("login_flow")
+                            popUpTo("App")
                         }
                     },
                     onLoginClick = {
                         navHostController.navigateToSingleTop(
-                            Route.LoginScreen().name
+                            Route.Login().name
                         )
                     },
                     onPrivacyClick = {
@@ -114,7 +111,7 @@ fun FirstScreen(navHostController: NavHostController){
                 }
             }
         }
-        composable(Screen.App.route) {
+        composable(Route.App().name) {
             App()
         }
     }
