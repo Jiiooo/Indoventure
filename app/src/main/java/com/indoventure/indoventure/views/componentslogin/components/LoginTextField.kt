@@ -1,4 +1,4 @@
-package com.indoventure.indoventure.views.screenlogin.components
+package com.indoventure.indoventure.views.componentslogin.components
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions

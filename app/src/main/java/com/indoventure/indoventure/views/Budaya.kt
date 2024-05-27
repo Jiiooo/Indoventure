@@ -67,7 +67,6 @@ fun Budaya(
     navController: NavController,
     modifier: Modifier = Modifier,
     desti: List<Destinasi> = DummyData.ListDestinasi,
-//    onItemClicked: (Int) -> Unit
 ) {
     val images = listOf(
         R.drawable.a1,

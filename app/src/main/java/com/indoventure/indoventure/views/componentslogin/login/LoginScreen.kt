@@ -1,4 +1,4 @@
-package com.indoventure.indoventure.views.screenlogin.login
+package com.indoventure.indoventure.views.componentslogin.login
 
 import android.widget.Toast
 import androidx.compose.foundation.clickable
@@ -32,12 +32,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.indoventure.indoventure.R
-import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
-import com.indoventure.indoventure.views.screenlogin.components.HeaderText
-import com.indoventure.indoventure.views.screenlogin.components.LoginTextField
+import com.indoventure.indoventure.views.componentslogin.components.HeaderText
+import com.indoventure.indoventure.views.componentslogin.components.LoginTextField
 
 val defaultPadding = 16.dp
 val itemSpacing = 8.dp
