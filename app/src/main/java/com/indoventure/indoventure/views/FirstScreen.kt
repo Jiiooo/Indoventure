@@ -45,7 +45,7 @@ import com.indoventure.indoventure.views.componentslogin.signup.PricacyScreen
 import com.indoventure.indoventure.views.componentslogin.signup.SignUpScreen
 
 @Composable
-fun FirstScreen(navHostController: NavHostController){
+fun FirstScreen(){
     val navController = rememberNavController()
 
     NavHost(navController = navController, startDestination = Screen.First.route){
