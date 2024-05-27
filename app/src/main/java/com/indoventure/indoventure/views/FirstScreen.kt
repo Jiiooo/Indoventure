@@ -52,66 +52,10 @@ fun FirstScreen(navHostController: NavHostController){
         composable("First"){
             First(navController = navController)
         }
-        navigation(startDestination = Route.Login().name, route = "login_flow") {
-            composable(route = Route.Login().name) {
-                LoginScreen(
-                    onLoginClick = {
-                        navHostController.navigate(
-                            Route.App().name
-                        ) {
-                            popUpTo(route = "App")
-                        }
-                    },
-                    onSignUpClick = {
-                        navHostController.navigateToSingleTop(
-                            Route.SignUpScreen().name
-                        )
-                    }
-                )
-            }
-            composable(route = Route.SignUpScreen().name) {
-                SignUpScreen(
-                    onSignUpClick = {
-                        navHostController.navigate(
-                            Route.App().name
-                        ){
-                            popUpTo("App")
-                        }
-                    },
-                    onLoginClick = {
-                        navHostController.navigateToSingleTop(
-                            Route.Login().name
-                        )
-                    },
-                    onPrivacyClick = {
-                        navHostController.navigate(
-                            Route.PrivacyScreen().name
-                        ){
-                            launchSingleTop = true
-                        }
-                    },
-                    onPolicyClick = {
-                        navHostController.navigate(
-                            Route.PolicyScreen().name
-                        ){
-                            launchSingleTop = true
-                        }
-                    }
-                )
-            }
-            composable(route = Route.PolicyScreen().name) {
-                PolicyScreen {
-                    navHostController.navigateUp()
-                }
-            }
-            composable(route = Route.PrivacyScreen().name) {
-                PricacyScreen {
-                    navHostController.navigateUp()
-
-                }
-            }
+        composable("Login"){
+           LoginScreen(onLoginClick = { navController.navigate(Screen.App.route) }) {}
         }
-        composable(Route.App().name) {
+        composable("App") {
             App()
         }
     }
@@ -217,7 +161,7 @@ fun First(navController: NavController) {
                         maxLines = 7
                     )
                     Button(
-                        onClick = { navController.navigate("login_flow") },
+                        onClick = { navController.navigate("Login") },
                         shape = MaterialTheme.shapes.large,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF056D8A)
