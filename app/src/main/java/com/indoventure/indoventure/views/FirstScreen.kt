@@ -4,6 +4,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -39,6 +42,7 @@ import androidx.navigation.navigation
 import com.indoventure.indoventure.R
 import com.indoventure.indoventure.views.componentslogin.route.Route
 import com.indoventure.indoventure.navigation.Screen
+import com.indoventure.indoventure.ui.theme.poppinsFontFamily
 import com.indoventure.indoventure.views.componentslogin.login.LoginScreen
 import com.indoventure.indoventure.views.componentslogin.signup.PolicyScreen
 import com.indoventure.indoventure.views.componentslogin.signup.PricacyScreen
@@ -98,12 +102,26 @@ fun First(navController: NavController) {
                     painter = painterResource(id = R.drawable.indoventure_rounded),
                     contentDescription = null,
                 )
-                Image(
-                    painter = painterResource(id = R.drawable.indoventure),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .width(180.dp)
-                )
+                Row {
+                    Text(
+                        text = "Indo",
+                        style = TextStyle(
+                            fontFamily = poppinsFontFamily,
+                            fontSize = 26.sp,
+                            fontWeight = FontWeight(600),
+                            color = Color(0xFF0A385C)
+                        )
+                    )
+                    Text(
+                        text = "venture",
+                        style = TextStyle(
+                            fontFamily = poppinsFontFamily,
+                            fontSize = 26.sp,
+                            fontWeight = FontWeight(600),
+                            color = Color(0xFF41D0FE)
+                        )
+                    )
+                }
             }
             Card(
                 modifier = modifier
@@ -122,42 +140,32 @@ fun First(navController: NavController) {
                     verticalArrangement = Arrangement.Bottom,
                     modifier = Modifier.padding(20.dp)
                 ) {
+                    Spacer(modifier = Modifier.height(30.dp))
                     Text(
-                        text = "-----",
+                        text = "Selamat Datang di Indoventure",
                         style = TextStyle(
+                            fontFamily = poppinsFontFamily,
                             textAlign = TextAlign.Center,
-                            fontSize = 25.sp,
-                            fontWeight = FontWeight(900),
-                            color = Color.Black
-                        ),
-                        modifier = Modifier
-                            .width(250.dp),
-                        maxLines = 2
-                    )
-                    Text(
-                        text = "Selamat datang di indoventure",
-                        style = TextStyle(
-                            textAlign = TextAlign.Center,
-                            fontSize = 32.sp,
-                            fontWeight = FontWeight(900),
+                            fontSize = 27.sp,
+                            fontWeight = FontWeight(700),
                             color = Color(0xFF0D3C6B)
                         ),
                         modifier = Modifier
-                            .width(250.dp)
-                            .padding(0.dp, 5.dp),
+                            .width(232.dp)
+                            .height(78.dp),
                         maxLines = 2
                     )
                     Text(
                         text = "Sumber Informasi Destinasi Wisata Terpencil",
                         style = TextStyle(
                             textAlign = TextAlign.Center,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight(300),
+                            fontSize =10.sp,
+                            fontWeight = FontWeight(400),
                             color = Color(0xFF496989)
                         ),
                         modifier = Modifier
-                            .width(250.dp)
-                            .padding(0.dp, 10.dp),
+                            .width(232.dp)
+                            .height(25.dp),
                         maxLines = 7
                     )
                     Button(
@@ -173,25 +181,29 @@ fun First(navController: NavController) {
                         Text(
                             text = "Login",
                             style = TextStyle(
-                                fontSize = 22.sp,
-                                fontWeight = FontWeight(500),
-                                color = Color.White
-                            )
+                                fontSize = 20.sp,
+                                lineHeight = 15.4.sp,
+                                fontFamily = poppinsFontFamily,
+                                fontWeight = FontWeight(700),
+                                color = Color(0xFFFFFFFF),
+                                letterSpacing = 0.2.sp,
+                            ),
                         )
                     }
+                    Spacer(modifier = Modifier.height(11.dp))
                     Text(
-                        text = "--Atau--",
+                        text = "Atau",
                         style = TextStyle(
+                            fontSize = 18.sp,
+                            lineHeight = 20.sp,
+                            fontFamily = poppinsFontFamily,
+                            fontWeight = FontWeight(700),
+                            color = Color(0xFF606060),
                             textAlign = TextAlign.Center,
-                            fontSize = 25.sp,
-                            fontWeight = FontWeight(900),
-                            color = Color(0xFF606060)
+                            letterSpacing = 0.4.sp
                         ),
-                        modifier = Modifier
-                            .width(250.dp)
-                            .padding(0.dp, 5.dp),
-                        maxLines = 2
                     )
+                    Spacer(modifier = Modifier.height(11.dp))
                     OutlinedButton(
                         onClick = { navController.navigate("App") },
                         shape = MaterialTheme.shapes.large,
@@ -203,11 +215,14 @@ fun First(navController: NavController) {
                             .height(52.dp)
                     ) {
                         Text(
-                            text = "Masuk sebagai tamu",
+                            text = "Masuk sebagai tamu ",
                             style = TextStyle(
-                                fontSize = 22.sp,
-                                fontWeight = FontWeight(500),
-                                color = Color.White
+                                fontSize = 20.sp,
+                                lineHeight = 15.4.sp,
+                                fontFamily = poppinsFontFamily,
+                                fontWeight = FontWeight(700),
+                                color = Color(0xFFFFFFFF),
+                                letterSpacing = 0.2.sp,
                             )
                         )
                     }
@@ -215,4 +230,10 @@ fun First(navController: NavController) {
             }
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun FirstScreenPrev() {
+    FirstScreen()
 }

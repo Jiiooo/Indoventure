@@ -14,7 +14,7 @@ import com.indoventure.indoventure.R
 
 val poppinsFontFamily = FontFamily(
     Font(R.font.poppins_regular, FontWeight.Normal),
-    Font(R.font.poppins_light, FontWeight.Normal),
+    Font(R.font.poppins_light, FontWeight.Light),
     Font(R.font.poppins_italic, FontWeight.Normal, FontStyle.Italic),
     Font(R.font.poppins_medium, FontWeight.Medium),
     Font(R.font.poppins_bold, FontWeight.Bold),
@@ -22,8 +22,19 @@ val poppinsFontFamily = FontFamily(
     Font(R.font.poppins_black, FontWeight.Black),
     Font(R.font.poppins_thin, FontWeight.Thin),
     Font(R.font.poppins_extrabold, FontWeight.ExtraBold),
-
     )
+
+val timesnewFontFamily = FontFamily(
+    Font(R.font.times_new_roman, FontWeight.Normal),
+    Font(R.font.times_new_roman_italic, FontWeight.Normal, FontStyle.Italic),
+    Font(R.font.times_new_roman_bold, FontWeight.Bold),
+    Font(R.font.times_newroman_bold_italic, FontWeight.Bold, FontStyle.Italic),
+)
+
+val montserratFontFamily = FontFamily(
+    Font(R.font.montserrat_regular, FontWeight.Normal),
+    Font(R.font.montserrat_bold, FontWeight.Bold)
+)
 
 // Set of Material typography styles to start with
 val Typography = Typography(
@@ -40,7 +51,9 @@ val Typography = Typography(
         fontSize = 22.sp,
         lineHeight = 28.sp,
         letterSpacing = 0.sp
-    ))
+    ),
+
+)
 //    /* Other default text styles to override
 //    titleLarge = TextStyle(
 //        fontFamily = FontFamily.Default,
