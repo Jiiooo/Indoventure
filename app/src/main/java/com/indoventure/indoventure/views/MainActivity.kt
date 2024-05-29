@@ -16,6 +16,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.rememberNavController
 import com.google.ai.client.generativeai.type.content
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
+import com.indoventure.indoventure.views.components.BottomBar
 
 
 class MainActivity : ComponentActivity() {
@@ -29,7 +30,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    FirstScreen()
+                    App()
                 }
             }
         }
