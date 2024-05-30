@@ -148,7 +148,7 @@ fun BudayaItem(
     @Composable
     private fun RekomendasiPrev() {
         IndoventureAppTheme{
-            BudayaItem( destinasi = Destinasi(1, "Candi Borobudur", "Budaya", "", R.drawable.a3),
+            BudayaItem( destinasi = Destinasi(1, "Candi Borobudur","", "Budaya", "", R.drawable.a3),
                 onItemClicked = { id ->
                     println("Destinasi : $id")
                 })
