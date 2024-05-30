@@ -7,7 +7,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalContext
+=======
+import androidx.compose.ui.tooling.preview.Preview
+>>>>>>> ece6e50892b00439cb42d0a40bc9707449acc346
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -70,4 +74,10 @@ fun App(
             }
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AppPrev() {
+    App()
 }

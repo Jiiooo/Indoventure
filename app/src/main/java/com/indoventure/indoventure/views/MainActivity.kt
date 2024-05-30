@@ -6,13 +6,17 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialTheme.colorScheme
+import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.rememberNavController
+import com.google.ai.client.generativeai.type.content
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
+import com.indoventure.indoventure.views.components.BottomBar
 
 
 class MainActivity : ComponentActivity() {
@@ -21,6 +25,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         setContent {
             IndoventureAppTheme {
+                MaterialTheme(colorScheme = colorScheme, typography = typography, shapes = MaterialTheme.shapes, content = {})
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background

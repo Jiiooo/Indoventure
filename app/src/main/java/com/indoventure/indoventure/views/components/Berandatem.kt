@@ -31,13 +31,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.indoventure.indoventure.R
 import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
+import com.indoventure.indoventure.ui.theme.montserratFontFamily
+import com.indoventure.indoventure.ui.theme.poppinsFontFamily
+import com.indoventure.indoventure.views.FirstScreen
 
 @Composable
 fun BerandaItem(
@@ -83,9 +89,15 @@ fun BerandaItem(
                         ) {
                             Text(
                                 text = destinasi.kategori,
-                                color = MaterialTheme.colorScheme.primary,
+                                style = TextStyle(
+                                    fontSize = 18.sp,
+                                    fontFamily = poppinsFontFamily,
+                                    fontWeight = FontWeight(400),
+                                    color = Color(0xAB0D3C6B),
+                                ),
                                 overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.width(80.dp),
+                                modifier = Modifier.width(80.dp)
+                                ,
                                 maxLines = 1
                             )
                                 Icon(
@@ -106,8 +118,11 @@ fun BerandaItem(
                         ) {
                             Text(
                                 text = destinasi.name,
-                                textAlign = TextAlign.Center,
-                                maxLines = 7
+                                style = TextStyle(
+                                    fontSize = 18.sp,
+                                    fontFamily = montserratFontFamily),
+                                    fontWeight = FontWeight(700),
+                                    color = Color(0xCC000000),
                             )
                             Icon(
                                 imageVector = Icons.Default.StarBorder,
@@ -128,14 +143,21 @@ fun BerandaItem(
                             )
                             Text(
                                 text = destinasi.lokasi,
+                                style = TextStyle(
+                                    fontSize = 12.sp,
+                                    fontFamily = montserratFontFamily),
+                                fontWeight = FontWeight(300),
+                                color = Color(0xCC000000),
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.width(60.dp),
                                 maxLines = 1
                             )
-                                Text(
-                                    "Selengkapnya",
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier
+                                Text("Selengkapnya", textAlign = TextAlign.Center, style = TextStyle(
+                                        fontSize = 13.sp,
+                                        fontFamily = poppinsFontFamily,
+                                        fontWeight = FontWeight(700),
+                                        color = Color(0xFFFFFFFF)
+                                    ), modifier = Modifier
                                         .size(120.dp, 25.dp)
                                         .offset(x = 50.dp)
                                         .clip(RoundedCornerShape(25.dp))
@@ -152,8 +174,7 @@ fun BerandaItem(
                                                     cornerRadius = CornerRadius(5.dp.toPx())
                                                 )
                                             }
-                                        }
-                                )
+                                        })
                             }
                         }
                     }
@@ -163,7 +184,7 @@ fun BerandaItem(
 
 @Preview(showBackground = true)
 @Composable
-private fun Item() {
+private fun BerandaItemPreview() {
     IndoventureAppTheme{
         BerandaItem(
             destinasi = Destinasi(1, "Candi Borobudur", "Budaya", "Jogja", R.drawable.a3),
@@ -173,3 +194,5 @@ private fun Item() {
         )
     }
 }
+
+
