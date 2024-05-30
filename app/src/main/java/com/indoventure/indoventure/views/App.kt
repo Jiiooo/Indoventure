@@ -53,11 +53,11 @@ fun App(
             composable(Screen.Tambah.route) {
 //                ProfileScreen(navController)
             }
-            composable(Screen.Budaya.route) {
+            composable(Screen.Disimpan.route) {
                 Budaya(navController)
             }
             composable(Screen.Akun.route) {
-//                ProfileScreen(navController)
+                ProfileScreen(navController)
             }
             composable(
                 Screen.Detail.route + "/{destinasiId}",
