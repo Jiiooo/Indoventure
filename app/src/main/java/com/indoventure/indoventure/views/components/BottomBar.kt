@@ -33,7 +33,6 @@ import com.indoventure.indoventure.navigation.NavigationItem
 import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.ui.theme.timesnewFontFamily
 import com.indoventure.indoventure.views.App
-import com.indoventure.indoventure.views.ProfileScreen
 
 @Composable
 fun BottomBar(
