@@ -20,13 +20,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.indoventure.indoventure.R
 import com.indoventure.indoventure.navigation.NavigationItem
 import com.indoventure.indoventure.navigation.Screen
+import com.indoventure.indoventure.ui.theme.timesnewFontFamily
+import com.indoventure.indoventure.views.App
+import com.indoventure.indoventure.views.ProfileScreen
 
 @Composable
 fun BottomBar(
@@ -72,26 +79,47 @@ fun BottomBar(
             ),
         )
         navigationItems.map { item ->
-            NavigationBarItem(selected = currentRoute == item.screen.route, onClick = {
-                navController.navigate(item.screen.route) {
-                    popUpTo(navController.graph.findStartDestination().id) {
-                        saveState = true
+            NavigationBarItem(
+                selected = currentRoute == item.screen.route,
+                onClick = {
+                    navController.navigate(item.screen.route) {
+                        popUpTo(navController.graph.findStartDestination().id) {
+                            saveState = true
+                        }
+                        restoreState = true
+                        launchSingleTop = true
                     }
-                    restoreState = true
-                    launchSingleTop = true
-                }
-            }, icon = {
-                Icon(
-                    imageVector = item.icon,
-                    contentDescription = item.title,
-                    modifier = Modifier
-                        .border(
-                            border = BorderStroke(width = 2.dp, Color(0xFF1064EA)),
-                            shape = RoundedCornerShape(100.dp)
+                },
+                icon = {
+                    Icon(
+                        imageVector = item.icon,
+                        contentDescription = item.title,
+                        modifier = Modifier
+                            .border(
+                                border = BorderStroke(width = 2.dp, Color(0xFF1064EA)),
+                                shape = RoundedCornerShape(100.dp)
+                            )
+                            .padding(5.dp)
+                    )
+                },
+                label = {
+                    Text(
+                        text = item.title,
+                        style = TextStyle(
+                            fontFamily = timesnewFontFamily,
+                            fontWeight = FontWeight(400),
+                            fontSize = 10.sp,
+                            color = Color(0xFF000000)
                         )
-                        .padding(5.dp)
-                )
-            }, label = { Text(text = item.title) })
+                    )
+                }
+            )
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AppPrev() {
+    App()
 }
