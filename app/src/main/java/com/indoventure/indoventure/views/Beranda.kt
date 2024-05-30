@@ -42,7 +42,6 @@ import com.indoventure.indoventure.views.components.BerandaItem
 @Composable
 fun Beranda(
     navController: NavController,
-//    navController: NavHostController = rememberNavController(),
     modifier: Modifier = Modifier,
     desti: List<Destinasi> = DummyData.ListDestinasi,
 ) {
@@ -108,19 +107,42 @@ fun Beranda(
                         expanded = showMenu.value,
                         onDismissRequest = { showMenu.value = false }) {
                         DropdownMenuItem(
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Home,
+                                    contentDescription = ""
+                                )
+                            },
                             text = { Text(text = "Situs Budaya") },
-                            onClick = { /*TODO*/ },
-                            trailingIcon = {Icons.Default.Home}
+                            onClick = { navController.navigate(Screen.Budaya.route) },
                         )
                         DropdownMenuItem(
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Home,
+                                    contentDescription = ""
+                                )
+                            },
                             text = { Text(text = "Cagar Alam") },
                             onClick = { /*TODO*/ }
                         )
                         DropdownMenuItem(
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Home,
+                                    contentDescription = ""
+                                )
+                            },
                             text = { Text(text = "Pantai") },
                             onClick = { /*TODO*/ }
                         )
                         DropdownMenuItem(
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Home,
+                                    contentDescription = ""
+                                )
+                            },
                             text = { Text(text = "Wisata Religi") },
                             onClick = { /*TODO*/ }
                         )

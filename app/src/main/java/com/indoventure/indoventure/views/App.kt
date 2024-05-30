@@ -1,18 +1,23 @@
 package com.indoventure.indoventure.views
 
 import android.annotation.SuppressLint
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.indoventure.indoventure.views.components.BottomBar
 import com.indoventure.indoventure.navigation.Screen
+import com.indoventure.indoventure.navigation.shouldShowBottomBar
 
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -21,8 +26,17 @@ fun App(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController()
 ) {
+    val navBackStack by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStack?.destination?.route
+
     Scaffold(
-        bottomBar = {BottomBar(navController)},
+        bottomBar = {
+            AnimatedVisibility(
+            visible = currentRoute.shouldShowBottomBar()
+        ) {
+            BottomBar(navController)
+        }
+        },
         modifier = modifier
     ) { contentPadding ->
         NavHost(
@@ -34,13 +48,16 @@ fun App(
                 Beranda(navController)
             }
             composable(Screen.Suka.route) {
-                Budaya(navController)
+                ProfileScreen(navController)
             }
             composable(Screen.Tambah.route) {
+                ProfileScreen(navController)
+            }
+            composable(Screen.Budaya.route) {
                 Budaya(navController)
             }
             composable(Screen.Akun.route) {
-                ProfileScreen()
+                ProfileScreen(navController)
             }
             composable(
                 Screen.Detail.route + "/{destinasiId}",
