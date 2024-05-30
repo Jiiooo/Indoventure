@@ -31,18 +31,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navigation
 import com.indoventure.indoventure.R
-import com.indoventure.indoventure.views.componentslogin.route.Route
 import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.views.componentslogin.login.LoginScreen
-import com.indoventure.indoventure.views.componentslogin.signup.PolicyScreen
-import com.indoventure.indoventure.views.componentslogin.signup.PricacyScreen
-import com.indoventure.indoventure.views.componentslogin.signup.SignUpScreen
 
 @Composable
 fun FirstScreen(){
@@ -58,16 +52,6 @@ fun FirstScreen(){
         composable("App") {
             App()
         }
-    }
-}
-
-fun NavController.navigateToSingleTop(route: String) {
-    navigate(route) {
-        popUpTo(graph.findStartDestination().id) {
-            saveState = true
-        }
-        launchSingleTop = true
-        restoreState = true
     }
 }
 @Composable

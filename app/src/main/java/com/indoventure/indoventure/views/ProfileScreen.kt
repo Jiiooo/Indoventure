@@ -27,7 +27,7 @@ import androidx.navigation.NavHostController
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
-
+    navController: NavController,
 ) {
     var notificationEnabled by remember { mutableStateOf(false) }
 
@@ -36,7 +36,7 @@ fun ProfileScreen(
             TopAppBar(
                 title = { Text("") },
                 navigationIcon = {
-                    IconButton(onClick = { /* Handle back navigation */ }) {
+                    IconButton(onClick = { navController.navigateUp() }) {
                         Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBackIos, contentDescription = "Back")
                     }
                 },
@@ -144,10 +144,4 @@ fun SettingItem(
         }
         trailingContent?.invoke()
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun ProfileScreenPrev() {
-    ProfileScreen()
 }
