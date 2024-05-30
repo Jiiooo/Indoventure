@@ -187,7 +187,7 @@ fun BerandaItem(
 private fun BerandaItemPreview() {
     IndoventureAppTheme{
         BerandaItem(
-            destinasi = Destinasi(1, "Candi Borobudur", "Budaya", "Jogja", R.drawable.a3),
+            destinasi = Destinasi(1, "Candi Borobudur","", "Budaya", "Jogja", R.drawable.a3),
             onItemClicked = { id ->
                 println("Destinasi : $id")
             }
