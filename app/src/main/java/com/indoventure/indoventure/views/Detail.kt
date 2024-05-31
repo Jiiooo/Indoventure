@@ -21,6 +21,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
@@ -30,6 +32,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -113,6 +117,7 @@ fun DetailContent(
     var radius by remember {
         mutableStateOf(20.dp)
     }
+    var isFavorite by remember { mutableStateOf(false) }
         Box(
             modifier = modifier.fillMaxSize()
         ) {
@@ -166,7 +171,8 @@ fun DetailContent(
                     modifier = modifier.padding( horizontal = 20.dp)
                 ) {
                     Row(
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
                     modifier = modifier
                         .fillMaxWidth()
                         .offset(y = 20.dp)
@@ -180,7 +186,28 @@ fun DetailContent(
                         ),
                         maxLines = 7
                     )
-                    Icon(imageVector = Icons.Default.StarBorder, contentDescription = "Star")
+                        IconToggleButton(
+                            checked = isFavorite,
+                            onCheckedChange = {
+                                isFavorite = !isFavorite
+                            }
+                        ) {
+                            Icon(
+                                tint = Color.White,
+                                modifier = modifier
+                                    .size(30.dp)
+                                    .graphicsLayer {
+                                    scaleX = 1.3f
+                                    scaleY = 1.3f
+                                },
+                                imageVector = if (isFavorite) {
+                                    Icons.Filled.Favorite
+                                } else {
+                                    Icons.Default.FavoriteBorder
+                                },
+                                contentDescription = null
+                            )
+                        }
                 }
                     Text(
                         text = "${destinasiList[0].lokasi}",
@@ -191,7 +218,7 @@ fun DetailContent(
                             color = Color.White
                         ),
                         modifier = Modifier
-                            .offset(y = 25.dp)
+                            .offset(y = 15.dp)
                             .fillMaxWidth()
                             .height(25.dp),
                         maxLines = 7
