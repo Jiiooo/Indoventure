@@ -21,7 +21,6 @@ import androidx.compose.material.icons.outlined.ShareLocation
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,7 +50,6 @@ import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 import com.indoventure.indoventure.ui.theme.montserratFontFamily
 import com.indoventure.indoventure.ui.theme.poppinsFontFamily
-import com.indoventure.indoventure.views.FirstScreen
 
 @Composable
 fun BerandaItem(
