@@ -228,7 +228,6 @@ fun Budaya(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = modifier.padding(it)
                 ) {}
                 LazyVerticalGrid(

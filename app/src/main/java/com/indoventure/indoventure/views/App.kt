@@ -48,13 +48,16 @@ fun App(
                 Beranda(navController)
             }
             composable(Screen.Suka.route) {
-                ProfileScreen(navController)
+                Favorite(navController)
             }
             composable(Screen.Tambah.route) {
                 ProfileScreen(navController)
             }
             composable(Screen.Disimpan.route) {
-                Budaya(navController)
+                Disimpan(navController)
+            }
+            composable(Screen.DetailDisimpan.route) {
+                DetailDisimpan(navController)
             }
             composable(Screen.Akun.route) {
                 ProfileScreen(navController)
