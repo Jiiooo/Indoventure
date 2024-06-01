@@ -41,6 +41,7 @@ fun DisimpanItem(
                     contentScale = ContentScale.Crop,
                     modifier = modifier
                         .size(78.dp)
+                        .padding(1.dp)
                 )
                 Image(
                     painter = painterResource(id = destinasi.photo),
@@ -48,6 +49,7 @@ fun DisimpanItem(
                     contentScale = ContentScale.Crop,
                     modifier = modifier
                         .size(78.dp)
+                        .padding(1.dp)
                 )
             }
             Row {
@@ -57,6 +59,7 @@ fun DisimpanItem(
                     contentScale = ContentScale.Crop,
                     modifier = modifier
                             .size(78.dp)
+                        .padding(1.dp)
                 )
                 Image(
                     painter = painterResource(id = destinasi.photo),
@@ -64,6 +67,7 @@ fun DisimpanItem(
                     contentScale = ContentScale.Crop,
                     modifier = modifier
                         .size(78.dp)
+                        .padding(1.dp)
                 )
             }
         Text(text = "Budaya")
