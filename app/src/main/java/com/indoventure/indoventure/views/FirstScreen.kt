@@ -198,9 +198,9 @@ fun First(navController: NavController) {
                             .height(52.dp)
                     ) {
                         Text(
-                            text = "Masuk sebagai tamu ",
+                            text = "Masuk sebagai Tamu ",
                             style = TextStyle(
-                                fontSize = 20.sp,
+                                fontSize = 19.sp,
                                 lineHeight = 15.4.sp,
                                 fontFamily = poppinsFontFamily,
                                 fontWeight = FontWeight(700),
