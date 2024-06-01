@@ -15,8 +15,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.rememberNavController
 import com.google.ai.client.generativeai.type.content
+import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 import com.indoventure.indoventure.views.components.BottomBar
+import com.indoventure.indoventure.views.componentslogin.login.LoginScreen
 
 
 class MainActivity : ComponentActivity() {

@@ -25,6 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 import com.indoventure.indoventure.ui.theme.montserratFontFamily
 import com.indoventure.indoventure.ui.theme.poppinsFontFamily
@@ -69,7 +70,7 @@ fun ProfileScreen(navController: NavHostController) {
                             modifier = Modifier
                                 .size(72.dp)
                                 .clip(CircleShape)
-                                .background(Color.Gray)
+                                .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.2f))
                         ) {
                             // Image Composable to load image (if any)
                         }
@@ -80,7 +81,7 @@ fun ProfileScreen(navController: NavHostController) {
                                 fontSize = 20.sp,
                                 fontFamily = poppinsFontFamily,
                                 fontWeight = FontWeight(400),
-                                color = Color(0xFF000000),
+                                color = MaterialTheme.colorScheme.onBackground,
                             ),
                         )
                     }
@@ -156,7 +157,7 @@ fun EditProfileScreen(onBack: () -> Unit) {
                     modifier = Modifier
                         .size(100.dp)
                         .clip(CircleShape)
-                        .background(Color.Gray)
+                        .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.2f))
                         .align(Alignment.CenterHorizontally)
                 ) {
                     // Image Composable to load image (if any)
@@ -232,7 +233,7 @@ fun SettingItem(
                     fontSize = 16.sp,
                     fontFamily = montserratFontFamily,
                     fontWeight = FontWeight(600),
-                    color = Color(0xFF151515),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
         }
@@ -255,3 +256,13 @@ private fun EditProfileScreenPrev() {
         EditProfileScreen(onBack = {})
     }
 }
+
+//@Preview(showBackground = true)
+//@Composable
+//private fun ProfileScreenPrev() {
+//    IndoventureAppTheme {
+//        ProfileScreen(navController = rememberNavController())
+//    }
+//}
+
+

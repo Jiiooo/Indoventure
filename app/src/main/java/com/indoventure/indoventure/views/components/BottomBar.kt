@@ -11,6 +11,7 @@ import androidx.compose.material.icons.outlined.AddLocation
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
@@ -108,7 +109,7 @@ fun BottomBar(
                             fontFamily = timesnewFontFamily,
                             fontWeight = FontWeight(400),
                             fontSize = 10.sp,
-                            color = Color(0xFF000000)
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                     )
                 }
