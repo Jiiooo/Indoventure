@@ -1,5 +1,6 @@
 package com.indoventure.indoventure.views
 
+import AddDestinationScreen
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.padding
@@ -51,7 +52,7 @@ fun App(
                 Favorite(navController)
             }
             composable(Screen.Tambah.route) {
-                ProfileScreen(navController)
+                AddDestinationScreen(navController)
             }
             composable(Screen.Disimpan.route) {
                 Disimpan(navController)
