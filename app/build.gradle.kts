@@ -79,6 +79,4 @@ dependencies {
     implementation(libs.androidx.graphics.shapes)
     implementation(libs.accompanist.pager)
 
-
-
 }
