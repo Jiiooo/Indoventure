@@ -1,6 +1,11 @@
 package com.indoventure.indoventure
 
+import android.annotation.SuppressLint
 import android.os.Bundle
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -17,21 +22,9 @@ import androidx.core.view.WindowInsetsCompat
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 import com.indoventure.indoventure.views.App
 
-//class MainActivity : AppCompatActivity() {
-//    override fun onCreate(savedInstanceState: Bundle?) {
-//        super.onCreate(savedInstanceState)
-//        enableEdgeToEdge()
-//        setContentView(R.layout.activity_main)
-//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-//            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-//            insets
-//        }
-//    }
-//}
-
-
 class MainActivity : ComponentActivity() {
+
+//    private lateinit var webView: WebView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         installSplashScreen()
@@ -46,5 +39,35 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+//        setContentView(R.layout.activity_main)
+//        webView = findViewById(R.id.webView)
+//        setupWebView()
+//        loadChatHtml()
     }
+//    @SuppressLint("SetJavaScriptEnabled")
+//    private fun setupWebView() {
+//        webView.settings.javaScriptEnabled = true
+//        webView.webChromeClient = WebChromeClient()
+//        webView.webViewClient = object : WebViewClient() {
+//            override fun onReceivedError(
+//                view: WebView?,
+//                errorCode: Int,
+//                description: String?,
+//                failingUrl: String?
+//            ) {
+//                super.onReceivedError(view, errorCode, description, failingUrl)
+//                // Handle errors, including ERR_CLEARTEXT_NOT_PERMITTED
+//                Toast.makeText(
+//                    this@MainActivity,
+//                    "Error loading page: $description",
+//                    Toast.LENGTH_SHORT
+//                ).show()
+//            }
+//        }
+//    }
+//    private fun loadChatHtml() {
+//        // Load the HTML file containing the chat interface from the assets directory
+//        webView.loadUrl("file:///android_asset/chat.html")
+//    }
 }
+
