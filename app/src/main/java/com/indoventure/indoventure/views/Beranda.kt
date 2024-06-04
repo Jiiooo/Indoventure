@@ -1,5 +1,10 @@
 package com.indoventure.indoventure.views
 
+import android.annotation.SuppressLint
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -38,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.indoventure.indoventure.R
 import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.data.DummyData
@@ -150,12 +156,4 @@ fun Beranda(
             }
         }
     }
-}
-
-
-@Preview(showBackground = true)
-@Composable
-fun BerandaPreview() {
-    val navController = rememberNavController()
-    Beranda(navController = navController)
 }
