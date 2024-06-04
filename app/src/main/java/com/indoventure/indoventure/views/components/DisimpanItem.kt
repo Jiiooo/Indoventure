@@ -74,7 +74,7 @@ fun DisimpanItem(
                         .padding(1.dp)
                 )
             }
-        Text(text = "Budaya")
+        Text(text = "Budaya", modifier = Modifier.padding( start = 5.dp))
         }
     }
 

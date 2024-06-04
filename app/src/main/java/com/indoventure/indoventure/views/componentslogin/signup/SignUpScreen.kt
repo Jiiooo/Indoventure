@@ -9,11 +9,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.ClickableText
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +36,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.withStyle
 import com.indoventure.indoventure.views.componentslogin.login.defaultPadding
 import com.indoventure.indoventure.views.componentslogin.components.HeaderText
@@ -44,14 +55,16 @@ fun SignUpScreen(
     }
     val (lastName, onLastNameChange) = rememberSaveable { mutableStateOf("") }
     val (email, onEmailChange) = rememberSaveable { mutableStateOf("") }
-    val (password, onPasswordChange) = rememberSaveable { mutableStateOf("") }
-    val (confirmPassword, onConfirmPasswordChange) = rememberSaveable { mutableStateOf("") }
+    val (password, setPassword) = rememberSaveable { mutableStateOf("") }
+    val (Confirmpassword, setConfirmPassword) = rememberSaveable { mutableStateOf("") }
     val (agree, onAgreeChange) = rememberSaveable { mutableStateOf(false) }
+    var passwordVisible by remember { mutableStateOf(false) }
+    var ConfirmpasswordVisible by remember { mutableStateOf(false) }
     val context = LocalContext.current
     var isPasswordSame by remember { mutableStateOf(false) }
     val isFieldsNotEmpty = firstName.isNotEmpty() && lastName.isNotEmpty() &&
             email.isNotEmpty() && password.isNotEmpty() &&
-            confirmPassword.isNotEmpty() && agree
+            Confirmpassword.isNotEmpty() && agree
 
 
     Column(
@@ -92,20 +105,50 @@ fun SignUpScreen(
             modifier = Modifier.fillMaxWidth()
         )
 //        Spacer(Modifier.height(defaultPadding))
-        LoginTextField(
+        OutlinedTextField(
+            shape = RoundedCornerShape(30),
             value = password,
-            onValueChange = onPasswordChange,
-            labelText = "Password",
+            onValueChange = setPassword,
+            label = { Text("Kata Sandi") },
+            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+            trailingIcon = {
+                val image = if (passwordVisible)
+                    Icons.Default.Visibility
+                else
+                    Icons.Default.VisibilityOff
+
+                IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                    Icon(imageVector = image, contentDescription = null)
+                }
+            },
             modifier = Modifier.fillMaxWidth(),
-            keyboardType = KeyboardType.Password
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            leadingIcon = {
+                Icon(imageVector = Icons.Default.Lock, contentDescription = null)
+            }
         )
 //        Spacer(Modifier.height(defaultPadding))
-        LoginTextField(
-            value = confirmPassword,
-            onValueChange = onConfirmPasswordChange,
-            labelText = "Confirm Password",
+        OutlinedTextField(
+            shape = RoundedCornerShape(30),
+            value = Confirmpassword,
+            onValueChange = setConfirmPassword,
+            label = { Text("Confirm Sandi") },
+            visualTransformation = if (ConfirmpasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+            trailingIcon = {
+                val image = if (ConfirmpasswordVisible)
+                    Icons.Default.Visibility
+                else
+                    Icons.Default.VisibilityOff
+
+                IconButton(onClick = { ConfirmpasswordVisible = !ConfirmpasswordVisible }) {
+                    Icon(imageVector = image, contentDescription = null)
+                }
+            },
             modifier = Modifier.fillMaxWidth(),
-            keyboardType = KeyboardType.Password
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            leadingIcon = {
+                Icon(imageVector = Icons.Default.Lock, contentDescription = null)
+            }
         )
 //        Spacer(Modifier.height(defaultPadding))
         Row(
@@ -154,7 +197,7 @@ fun SignUpScreen(
 //        Spacer(Modifier.height(defaultPadding + 8.dp))
         Button(
             onClick = {
-                isPasswordSame = password != confirmPassword
+                isPasswordSame = password != Confirmpassword
                 if (!isPasswordSame) {
                     onSignUpClick()
                 }
