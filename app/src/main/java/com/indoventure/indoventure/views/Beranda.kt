@@ -29,14 +29,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.data.DummyData
+import com.indoventure.indoventure.ui.theme.poppinsFontFamily
 import com.indoventure.indoventure.views.components.BerandaItem
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,48 +63,29 @@ fun Beranda(
 
     Scaffold(
         topBar = {
-            SearchBar(
-                modifier = modifier
-                    .width(300.dp)
-                    .padding(start = 10.dp, bottom = 10.dp),
-                query = text,
-                onQueryChange = { text = it},
-                onSearch = {
-                    items.add(text)
-                    active = false
-                    text = ""},
-                active = active,
-                onActiveChange = {active = it},
-                placeholder = { Text(text = "Search")},
-                leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = "Search")},
-                trailingIcon = { if (active) {
-                    Icon(
-                        modifier = Modifier.clickable {
-                            if (text.isEmpty()){
-                                text = ""
-                            } else{
-                                active = false
-                            }
-                        },
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Close"
+            TopAppBar(
+                title = {
+                    Row{
+                    Text(
+                        text = "Indo",
+                        style = TextStyle(
+                            fontFamily = poppinsFontFamily,
+                            fontSize = 26.sp,
+                            fontWeight = FontWeight(600),
+                            color = Color(0xFF0A385C)
+                        )
+                    )
+                    Text(
+                        text = "venture",
+                        style = TextStyle(
+                            fontFamily = poppinsFontFamily,
+                            fontSize = 26.sp,
+                            fontWeight = FontWeight(600),
+                            color = Color(0xFF41D0FE)
+                        )
                     )
                 }
-                }
-            ) {
-                items.forEach {
-                    Row(modifier = Modifier.padding(all = 14.dp)){
-                        Icon(
-                            modifier = Modifier.padding(all = 14.dp),
-                            imageVector = Icons.Default.History,
-                            contentDescription = "History"
-                        )
-                        Text(text = it)
-                    }
-                }
-            }
-            TopAppBar(
-                title = {},
+                        },
                 actions = {
                     IconButton(onClick = {showMenu.value = true}) {
                         Icon(imageVector = Icons.Default.FilterList, contentDescription = "Menu")
