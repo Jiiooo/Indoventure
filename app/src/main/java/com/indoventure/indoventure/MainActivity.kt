@@ -23,14 +23,16 @@ import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 import com.indoventure.indoventure.views.App
 
 class MainActivity : ComponentActivity() {
-
-//    private lateinit var webView: WebView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         installSplashScreen()
         setContent {
             IndoventureAppTheme {
-                MaterialTheme(colorScheme = colorScheme, typography = typography, shapes = MaterialTheme.shapes, content = {})
+                MaterialTheme(
+                    colorScheme = colorScheme,
+                    typography = typography,
+                    shapes = MaterialTheme.shapes,
+                    content = {})
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -39,35 +41,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-//        setContentView(R.layout.activity_main)
-//        webView = findViewById(R.id.webView)
-//        setupWebView()
-//        loadChatHtml()
     }
-//    @SuppressLint("SetJavaScriptEnabled")
-//    private fun setupWebView() {
-//        webView.settings.javaScriptEnabled = true
-//        webView.webChromeClient = WebChromeClient()
-//        webView.webViewClient = object : WebViewClient() {
-//            override fun onReceivedError(
-//                view: WebView?,
-//                errorCode: Int,
-//                description: String?,
-//                failingUrl: String?
-//            ) {
-//                super.onReceivedError(view, errorCode, description, failingUrl)
-//                // Handle errors, including ERR_CLEARTEXT_NOT_PERMITTED
-//                Toast.makeText(
-//                    this@MainActivity,
-//                    "Error loading page: $description",
-//                    Toast.LENGTH_SHORT
-//                ).show()
-//            }
-//        }
-//    }
-//    private fun loadChatHtml() {
-//        // Load the HTML file containing the chat interface from the assets directory
-//        webView.loadUrl("file:///android_asset/chat.html")
-//    }
 }
 
