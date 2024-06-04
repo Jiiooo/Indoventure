@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -13,11 +14,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ShareLocation
+import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
@@ -58,6 +62,9 @@ fun BerandaItem(
     onItemClicked: (Int) -> Unit
     ) {
     var isFavorite by remember { mutableStateOf(false) }
+    var isSave by remember { mutableStateOf(false) }
+    var isStark by remember { mutableStateOf(false) }
+
     Box(
         contentAlignment = Alignment.Center
         ) {
@@ -76,16 +83,16 @@ fun BerandaItem(
             },
             modifier = modifier
                 .size(70.dp)
-                .offset( x = 130.dp,  y = -215.dp)
+                .offset(x = 130.dp, y = -215.dp)
         ) {
             Icon(
                 tint = Color.Red,
                 modifier = modifier
                     .size(100.dp)
                     .graphicsLayer {
-                    scaleX = 1.3f
-                    scaleY = 1.3f
-                },
+                        scaleX = 1.3f
+                        scaleY = 1.3f
+                    },
                 imageVector = if (isFavorite) {
                     Icons.Filled.Favorite
                 } else {
@@ -116,8 +123,8 @@ fun BerandaItem(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = modifier
-                                .width(250.dp)
-                                .padding(top = 10.dp)
+                                .fillMaxWidth()
+                                .height(40.dp)
                         ) {
                             Text(
                                 text = destinasi.kategori,
@@ -132,21 +139,36 @@ fun BerandaItem(
                                 ,
                                 maxLines = 1
                             )
+                            IconToggleButton(
+                                checked = isStark,
+                                onCheckedChange = {
+                                    isStark = !isStark
+                                },
+                                modifier = Modifier.size(60.dp)
+                            ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.BookmarkBorder,
-                                    contentDescription = "Bookmark",
-                                    modifier = Modifier
-//                                        .clickable { if (Activity == true) {
-//                                        } }
-                                        .size(30.dp)
+                                    tint = Color.Black,
+                                    modifier = modifier
+                                        .size(60.dp)
+                                        .graphicsLayer {
+                                            scaleX = 1.3f
+                                            scaleY = 1.3f
+                                        },
+                                    imageVector = if (isStark) {
+                                        Icons.Filled.Bookmark
+                                    } else {
+                                        Icons.Outlined.BookmarkBorder
+                                    },
+                                    contentDescription = null
                                 )
+                            }
                         }
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = modifier
-                                .width(250.dp)
-                                .padding(top = 10.dp)
+                                .fillMaxWidth()
+                                .height(50.dp)
                         ) {
                             Text(
                                 text = destinasi.name,
@@ -156,20 +178,16 @@ fun BerandaItem(
                                     fontWeight = FontWeight(700),
                                     color = Color(0xCC000000),
                             )
-                            Icon(
-                                imageVector = Icons.Default.StarBorder,
-                                contentDescription = "Star"
-                            )
                         }
                         Row(
                             horizontalArrangement = Arrangement.Start,
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = modifier
-                                .clickable { onItemClicked(destinasi.id)}
-                                .width(250.dp)
-                                .padding(top = 10.dp)
+                                .clickable { onItemClicked(destinasi.id) }
+                                .fillMaxWidth()
                         ) {
                             Icon(
+                                tint = Color.Black,
                                 imageVector = Icons.Outlined.ShareLocation,
                                 contentDescription = "Star"
                             )
@@ -190,29 +208,55 @@ fun BerandaItem(
                                         fontWeight = FontWeight(700),
                                         color = Color(0xFFFFFFFF)
                                     ), modifier = Modifier
-                                        .size(120.dp, 20.dp)
-                                        .offset(x = 50.dp)
-                                        .clip(RoundedCornerShape(25.dp))
-                                        .drawWithCache {
-                                            val brush = Brush.linearGradient(
-                                                listOf(
-                                                    Color(0xFF9E82F0),
-                                                    Color(0xFF42A5F5)
-                                                )
+                                    .size(120.dp, 20.dp)
+                                    .offset(x = 50.dp)
+                                    .clip(RoundedCornerShape(25.dp))
+                                    .drawWithCache {
+                                        val brush = Brush.linearGradient(
+                                            listOf(
+                                                Color(0xFF9E82F0),
+                                                Color(0xFF42A5F5)
                                             )
-                                            onDrawBehind {
-                                                drawRoundRect(
-                                                    brush,
-                                                    cornerRadius = CornerRadius(5.dp.toPx())
-                                                )
-                                            }
-                                        })
+                                        )
+                                        onDrawBehind {
+                                            drawRoundRect(
+                                                brush,
+                                                cornerRadius = CornerRadius(5.dp.toPx())
+                                            )
+                                        }
+                                    })
                             }
-                        }
                     }
                 }
+                IconToggleButton(
+                    checked = isSave,
+                    onCheckedChange = {
+                        isSave = !isSave
+                    },
+                    modifier = modifier
+                        .size(60.dp)
+                        .offset(x = 210.dp, y = 35.dp)
+                ) {
+                    Icon(
+                        tint = Color.Black,
+                        modifier = modifier
+                            .size(70.dp)
+                            .graphicsLayer {
+                                scaleX = 1.3f
+                                scaleY = 1.3f
+                            },
+                        imageVector = if (isSave) {
+                            Icons.Filled.Star
+                        } else {
+                            Icons.Outlined.StarBorder
+                        },
+                        contentDescription = null
+                    )
+                }
+
             }
-        }
+    }
+}
 
 @Preview(showBackground = true)
 @Composable

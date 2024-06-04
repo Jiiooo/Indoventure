@@ -18,6 +18,7 @@ import androidx.navigation.navArgument
 import com.indoventure.indoventure.views.components.BottomBar
 import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.navigation.shouldShowBottomBar
+import com.indoventure.indoventure.views.componentslogin.login.LoginScreen
 
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -41,9 +42,18 @@ fun App(
     ) { contentPadding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Beranda.route,
+            startDestination = Screen.First.route,
             modifier = modifier.padding(contentPadding)
         ) {
+            composable(Screen.First.route) {
+                First(navController = navController)
+            }
+            composable(Screen.LoginScreen.route) {
+                LoginScreen(onLoginClick = { navController.navigate(Screen.App.route) }) {}
+            }
+            composable(Screen.App.route) {
+                App()
+            }
             composable(Screen.Beranda.route) {
                 Beranda(navController)
             }
