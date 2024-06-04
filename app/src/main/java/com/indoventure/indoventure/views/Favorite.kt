@@ -13,7 +13,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -70,6 +72,9 @@ fun Favorite(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(
+                    rememberScrollState()
+                )
                 .padding(it)
         ) {
             Column(
@@ -83,21 +88,21 @@ fun Favorite(
                     fontWeight = FontWeight(700),
                     color = Color(0xFFFFFFFF)
                 ), modifier = Modifier
-                    .size(170.dp, 30.dp)
-                    .clip(RoundedCornerShape(0.dp, 0.dp, 25.dp, 0.dp))
-                    .drawWithCache {
-                        val brush = Brush.linearGradient(
-                            listOf(
-                                Color(0xFF9E82F0),
-                                Color(0xFF42A5F5)
+                        .size(170.dp, 30.dp)
+                        .clip(RoundedCornerShape(0.dp, 0.dp, 25.dp, 0.dp))
+                        .drawWithCache {
+                            val brush = Brush.linearGradient(
+                                listOf(
+                                    Color(0xFF9E82F0),
+                                    Color(0xFF42A5F5)
+                                )
                             )
-                        )
-                        onDrawBehind {
-                            drawRoundRect(
-                                brush,
-                            )
-                        }
-                    })
+                            onDrawBehind {
+                                drawRoundRect(
+                                    brush,
+                                )
+                            }
+                        })
                 LazyVerticalGrid(
                 contentPadding = PaddingValues(5.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -112,7 +117,9 @@ fun Favorite(
                 }
             }
             Column(
-                    modifier = Modifier.height(400.dp).padding(top = 20.dp)
+                    modifier = Modifier
+                        .height(400.dp)
+                        .padding(top = 20.dp)
             ) {
                 Text("Pantai",
                     textAlign = TextAlign.Center,
