@@ -334,14 +334,7 @@ fun DetailContent(
                             contentAlignment = Alignment.TopCenter,
                             modifier = Modifier.background(Color.White)
                         ) {
-                            Text(
-                                text = "Lokasi",
-                                style = TextStyle(
-                                    fontSize = 22.sp,
-                                    fontWeight = FontWeight(500),
-                                    color = Color.Black
-                                )
-                            )
+                            MapsScreen() // Menampilkan peta saat "Lokasi" ditekan
                         }
                     }
                     AnimatedVisibility(
@@ -370,4 +363,4 @@ fun DetailContent(
             }
         }
     }
-    }
+}
