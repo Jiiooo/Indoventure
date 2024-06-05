@@ -11,9 +11,12 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+<<<<<<< HEAD
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+=======
+>>>>>>> e660138045e7b4f86da14c74fbb08179835dec69
 import androidx.navigation.compose.rememberNavController
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
@@ -82,11 +85,9 @@ fun MapsScreen() {
         }
     ) { paddingValues ->
         Box(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxSize()
+            modifier = Modifier.padding(paddingValues)
         ) {
-            val infiniteLearning = LatLng(-7.607576544664604, 110.20368720031041)
+            val infiniteLearning = LatLng(1.185234585525002, 104.10199759994163)
             val glints = LatLng(1.1856814467765218, 104.10192439711824)
             val cameraPositionState = rememberCameraPositionState {
                 position = CameraPosition.fromLatLngZoom(infiniteLearning, 20f)
@@ -95,8 +96,12 @@ fun MapsScreen() {
             var uiSettings by remember { mutableStateOf(MapUiSettings(zoomControlsEnabled = true)) }
 
             GoogleMap(
+<<<<<<< HEAD
                 modifier =
                 Modifier.fillMaxSize(), // Ensure the GoogleMap fills the entire Box
+=======
+                modifier = Modifier.fillMaxSize(),
+>>>>>>> e660138045e7b4f86da14c74fbb08179835dec69
                 cameraPositionState = cameraPositionState,
                 properties = properties,
                 uiSettings = uiSettings
@@ -112,12 +117,4 @@ fun MapsScreen() {
             }
         }
     }
-}
-
-
-
-@Preview(showBackground = true)
-@Composable
-private fun MapsPrev() {
-    MapsScreen()
 }
