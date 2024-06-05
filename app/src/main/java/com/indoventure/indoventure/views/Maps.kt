@@ -2,106 +2,44 @@ package com.indoventure.indoventure.views
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.navigation.compose.rememberNavController
+import androidx.compose.ui.tooling.preview.Preview
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.*
 
-enum class MapTypeOption { NORMAL, TERRAIN, SATELLITE, HYBRID }
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MapsScreen() {
-    val navController = rememberNavController()
-    var expanded by remember { mutableStateOf(false) }
-    var selectedMapTypeOption by remember { mutableStateOf(MapTypeOption.NORMAL) }
-    var properties by remember {
-        mutableStateOf(
-            when (selectedMapTypeOption) {
-                MapTypeOption.NORMAL -> MapProperties(mapType = MapType.NORMAL)
-                MapTypeOption.TERRAIN -> MapProperties(mapType = MapType.TERRAIN)
-                MapTypeOption.SATELLITE -> MapProperties(mapType = MapType.SATELLITE)
-                MapTypeOption.HYBRID -> MapProperties(mapType = MapType.HYBRID)
-            }
-        )
+    val lokasi = LatLng(-7.607555275157032, 110.203708658232)
+    val cameraPositionState = rememberCameraPositionState {
+        position = CameraPosition.fromLatLngZoom(lokasi, 17f)
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(text = "Maps") },
-                navigationIcon = {
-                    IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(
-                            imageVector = Icons.Filled.ArrowBack,
-                            contentDescription = "icon back"
-                        )
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { expanded = true }) {
-                        Icon(
-                            imageVector = Icons.Filled.MoreVert,
-                            contentDescription = "Options"
-                        )
-                    }
-                    DropdownMenu(
-                        expanded = expanded,
-                        onDismissRequest = { expanded = false }
-                    ) {
-                        MapTypeOption.values().forEach { option ->
-                            DropdownMenuItem(
-                                onClick = {
-                                    selectedMapTypeOption = option
-                                    properties = when (selectedMapTypeOption) {
-                                        MapTypeOption.NORMAL -> MapProperties(mapType = MapType.NORMAL)
-                                        MapTypeOption.TERRAIN -> MapProperties(mapType = MapType.TERRAIN)
-                                        MapTypeOption.SATELLITE -> MapProperties(mapType = MapType.SATELLITE)
-                                        MapTypeOption.HYBRID -> MapProperties(mapType = MapType.HYBRID)
-                                    }
-                                    expanded = false
-                                },
-                                text = { Text(text = option.name) }
-                            )
-                        }
-                    }
-                }
+    val properties = MapProperties(mapType = MapType.HYBRID)
+    val uiSettings = remember { mutableStateOf(MapUiSettings(zoomControlsEnabled = true)) }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        GoogleMap(
+            modifier = Modifier.fillMaxSize(),
+            cameraPositionState = cameraPositionState,
+            properties = properties,
+            uiSettings = uiSettings.value
+        ) {
+            Marker(
+                state = MarkerState(position = lokasi),
+                title = "Candi Borobudur"
             )
         }
-    ) { paddingValues ->
-        Box(
-            modifier = Modifier.padding(paddingValues)
-        ) {
-            val infiniteLearning = LatLng(1.185234585525002, 104.10199759994163)
-            val glints = LatLng(1.1856814467765218, 104.10192439711824)
-            val cameraPositionState = rememberCameraPositionState {
-                position = CameraPosition.fromLatLngZoom(infiniteLearning, 20f)
-            }
-
-            var uiSettings by remember { mutableStateOf(MapUiSettings(zoomControlsEnabled = true)) }
-
-            GoogleMap(
-                modifier = Modifier.fillMaxSize(),
-                cameraPositionState = cameraPositionState,
-                properties = properties,
-                uiSettings = uiSettings
-            ) {
-                Marker(
-                    state = MarkerState(position = infiniteLearning),
-                    title = "Infinite Learning"
-                )
-                Marker(
-                    state = MarkerState(position = glints),
-                    title = "Glints Batam"
-                )
-            }
-        }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun MapsPrev() {
+    MapsScreen()
 }
