@@ -181,7 +181,6 @@ fun Beranda(
         }
         AnimatedVisibility(
             visible = isVisible1,
-            enter = fadeIn() + expandVertically(),
             modifier = Modifier
                 .offset(x = 50.dp,y = 120.dp)
         ) {
