@@ -16,9 +16,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.navigation.navOptions
 import com.indoventure.indoventure.views.components.BottomBar
 import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.navigation.shouldShowBottomBar
+import com.indoventure.indoventure.views.componentslogin.login.LoginScreen
+import com.indoventure.indoventure.views.componentslogin.signup.SignUpScreen
 
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -42,9 +45,21 @@ fun App(
     ) { contentPadding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Beranda.route,
+            startDestination = Screen.First.route,
             modifier = modifier.padding(contentPadding)
         ) {
+            composable(Screen.First.route) {
+                First(navController = navController)
+            }
+            composable(Screen.LoginScreen.route) {
+                LoginScreen(
+                    onLoginClick = {navController.navigate(Screen.App.route)},
+                    onSignUpClick = {navController.navigate(Screen.SignUpScreen.route)}
+                )
+            }
+            composable(Screen.App.route) {
+                App()
+            }
             composable(Screen.Beranda.route) {
                 Beranda(navController)
             }
@@ -65,6 +80,12 @@ fun App(
             }
             composable(Screen.Budaya.route) {
                 Budaya(navController)
+            }
+            composable(Screen.SignUpScreen.route) {
+                SignUpScreen(
+                    onSignUpClick = { navController.navigate(Screen.LoginScreen.route) },
+                    onLoginClick = { navController.navigate(Screen.Beranda.route) },
+                    onPolicyClick = { /*TODO*/ }){}
             }
             composable(
                 Screen.Detail.route + "/{destinasiId}",
