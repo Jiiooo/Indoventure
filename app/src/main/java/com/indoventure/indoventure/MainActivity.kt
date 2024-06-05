@@ -12,8 +12,10 @@ import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.navigation.NavController
 import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
 import com.indoventure.indoventure.views.App
+import com.indoventure.indoventure.views.First
 import com.indoventure.indoventure.views.MapsScreen
 
 //class MainActivity : AppCompatActivity() {
@@ -41,7 +43,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.surface
                 ) {
-                    MapsScreen()
+                    First(navController = NavController(this))
                 }
             }
         }
