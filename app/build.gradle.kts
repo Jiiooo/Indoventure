@@ -85,6 +85,4 @@ dependencies {
     implementation (libs.accompanist.permissions)
     implementation (libs.maps.compose)
 
-
-
 }
