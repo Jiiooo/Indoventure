@@ -42,22 +42,6 @@ import com.indoventure.indoventure.ui.theme.poppinsFontFamily
 import com.indoventure.indoventure.views.componentslogin.login.LoginScreen
 
 @Composable
-fun FirstScreen(){
-    val navController = rememberNavController()
-
-    NavHost(navController = navController, startDestination = Screen.First.route){
-        composable("First"){
-            First(navController = navController)
-        }
-        composable("Login"){
-           LoginScreen(onLoginClick = { navController.navigate(Screen.App.route) }) {}
-        }
-        composable("App") {
-            App()
-        }
-    }
-}
-@Composable
 fun First(navController: NavController) {
     val modifier = Modifier
     Box(
@@ -188,7 +172,7 @@ fun First(navController: NavController) {
                     )
                     Spacer(modifier = Modifier.height(11.dp))
                     OutlinedButton(
-                        onClick = { navController.navigate("App") },
+                        onClick = { navController.navigate("Beranda") },
                         shape = MaterialTheme.shapes.large,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF6B6A6A)
@@ -213,10 +197,4 @@ fun First(navController: NavController) {
             }
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun FirstScreenPrev() {
-    FirstScreen()
 }

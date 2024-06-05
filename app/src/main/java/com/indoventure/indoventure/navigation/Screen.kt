@@ -12,4 +12,5 @@ sealed class Screen (val route: String){
     data object Budaya:Screen("Budaya")
     data object First:Screen("First")
     data object LoginScreen:Screen("Login")
+    data object SignUpScreen:Screen("SignUp")
 }

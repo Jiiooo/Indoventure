@@ -2,10 +2,11 @@ package com.indoventure.indoventure.views
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,23 +18,20 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.StarBorder
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -79,7 +77,6 @@ fun DetailScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalPagerApi::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun DetailContent(
@@ -118,25 +115,12 @@ fun DetailContent(
         mutableStateOf(20.dp)
     }
     var isFavorite by remember { mutableStateOf(false) }
-        Box(
-            modifier = modifier.fillMaxSize()
-        ) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(data = destinasiList[0].photo)
-                    .build(),
-                contentDescription = null,
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(460.dp)
-            )
+
+    Scaffold(
+        topBar = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .width(500.dp)
-                    .height(100.dp)
-                    .padding(20.dp)
+                modifier = Modifier.offset( x = 10.dp, y = 10.dp)
             ) {
                 IconButton(onClick = onBackClick) {
                     Icon(
@@ -156,11 +140,28 @@ fun DetailContent(
                     )
                 )
             }
+        }
+    ) {
+        Column(
+            modifier = modifier
+                .verticalScroll(
+                    rememberScrollState()
+                )
+        ) {
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(data = destinasiList[0].photo)
+                    .build(),
+                contentDescription = null,
+                contentScale = ContentScale.FillBounds,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(460.dp)
+            )
             Card(
                 modifier = modifier
                     .fillMaxWidth()
-                    .height(500.dp)
-                    .offset(y = 450.dp),
+                    .height(500.dp),
                 elevation = CardDefaults.cardElevation(10.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = Color(0xFF056D8A)
@@ -168,24 +169,25 @@ fun DetailContent(
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = modifier.padding( horizontal = 20.dp)
+                    modifier = modifier
+                        .padding(horizontal = 20.dp)
                 ) {
                     Row(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
-                    modifier = modifier
-                        .fillMaxWidth()
-                        .offset(y = 20.dp)
-                ) {
-                    Text(
-                        text = "${destinasiList[0].name}",
-                        style = TextStyle(
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight(500),
-                            color = Color.White
-                        ),
-                        maxLines = 7
-                    )
+                        modifier = modifier
+                            .fillMaxWidth()
+                            .offset(y = 20.dp)
+                    ) {
+                        Text(
+                            text = "${destinasiList[0].name}",
+                            style = TextStyle(
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight(500),
+                                color = Color.White
+                            ),
+                            maxLines = 7
+                        )
                         IconToggleButton(
                             checked = isFavorite,
                             onCheckedChange = {
@@ -197,9 +199,9 @@ fun DetailContent(
                                 modifier = modifier
                                     .size(30.dp)
                                     .graphicsLayer {
-                                    scaleX = 1.3f
-                                    scaleY = 1.3f
-                                },
+                                        scaleX = 1.3f
+                                        scaleY = 1.3f
+                                    },
                                 imageVector = if (isFavorite) {
                                     Icons.Filled.Favorite
                                 } else {
@@ -208,7 +210,7 @@ fun DetailContent(
                                 contentDescription = null
                             )
                         }
-                }
+                    }
                     Text(
                         text = "${destinasiList[0].lokasi}",
                         style = TextStyle(
@@ -265,7 +267,7 @@ fun DetailContent(
                                 .background(buttonColor2)
                                 .height(35.dp)
                                 .clip(RoundedCornerShape(radius))
-                            ) {
+                        ) {
                             Text(text = "Lokasi",color = textColor2)
                         }
                         TextButton(onClick = {
@@ -282,7 +284,7 @@ fun DetailContent(
                             modifier = Modifier
                                 .background(buttonColor3)
                                 .height(35.dp)
-                            ) {
+                        ) {
                             Text(text = "Ulasan",color = textColor3)
                         }
                     }
@@ -295,7 +297,7 @@ fun DetailContent(
                             .clip(RoundedCornerShape(15.dp))
                     ) {
                         Box(
-                           contentAlignment = Alignment.TopStart,
+                            contentAlignment = Alignment.TopStart,
                             modifier = Modifier
                                 .background(Color.White)
                                 .padding(20.dp)
@@ -367,4 +369,5 @@ fun DetailContent(
 
             }
         }
-}
+    }
+    }
