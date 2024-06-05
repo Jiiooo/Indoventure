@@ -11,12 +11,9 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-<<<<<<< HEAD
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-=======
->>>>>>> e660138045e7b4f86da14c74fbb08179835dec69
 import androidx.navigation.compose.rememberNavController
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
@@ -96,12 +93,8 @@ fun MapsScreen() {
             var uiSettings by remember { mutableStateOf(MapUiSettings(zoomControlsEnabled = true)) }
 
             GoogleMap(
-<<<<<<< HEAD
                 modifier =
                 Modifier.fillMaxSize(), // Ensure the GoogleMap fills the entire Box
-=======
-                modifier = Modifier.fillMaxSize(),
->>>>>>> e660138045e7b4f86da14c74fbb08179835dec69
                 cameraPositionState = cameraPositionState,
                 properties = properties,
                 uiSettings = uiSettings
