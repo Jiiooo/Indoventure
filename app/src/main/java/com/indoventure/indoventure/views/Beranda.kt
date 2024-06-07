@@ -18,9 +18,21 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.AddBusiness
 import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Apartment
+import androidx.compose.material.icons.filled.BeachAccess
+import androidx.compose.material.icons.filled.Bungalow
+import androidx.compose.material.icons.filled.Business
+import androidx.compose.material.icons.filled.Castle
+import androidx.compose.material.icons.filled.ChangeHistory
 import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.FoodBank
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LocalMovies
+import androidx.compose.material.icons.filled.SportsBar
+import androidx.compose.material.icons.filled.SportsGymnastics
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -95,7 +107,7 @@ fun Beranda(
                         DropdownMenuItem(
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Home,
+                                    imageVector = Icons.Default.Bungalow,
                                     contentDescription = ""
                                 )
                             },
@@ -105,7 +117,7 @@ fun Beranda(
                         DropdownMenuItem(
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Home,
+                                    imageVector = Icons.Default.ChangeHistory,
                                     contentDescription = ""
                                 )
                             },
@@ -115,7 +127,7 @@ fun Beranda(
                         DropdownMenuItem(
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Home,
+                                    imageVector = Icons.Default.BeachAccess,
                                     contentDescription = ""
                                 )
                             },
@@ -125,7 +137,7 @@ fun Beranda(
                         DropdownMenuItem(
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Home,
+                                    imageVector = Icons.Default.AccountBalance,
                                     contentDescription = ""
                                 )
                             },
@@ -135,7 +147,7 @@ fun Beranda(
                         DropdownMenuItem(
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Home,
+                                    imageVector = Icons.Default.AddBusiness,
                                     contentDescription = ""
                                 )
                             },
@@ -145,7 +157,7 @@ fun Beranda(
                         DropdownMenuItem(
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Home,
+                                    imageVector = Icons.Default.FoodBank,
                                     contentDescription = ""
                                 )
                             },
@@ -155,7 +167,7 @@ fun Beranda(
                         DropdownMenuItem(
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Home,
+                                    imageVector = Icons.Default.SportsGymnastics,
                                     contentDescription = ""
                                 )
                             },
@@ -165,7 +177,7 @@ fun Beranda(
                         DropdownMenuItem(
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Home,
+                                    imageVector = Icons.Default.Castle,
                                     contentDescription = ""
                                 )
                             },
@@ -175,7 +187,7 @@ fun Beranda(
                         DropdownMenuItem(
                             trailingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Home,
+                                    imageVector = Icons.Default.Apartment,
                                     contentDescription = ""
                                 )
                             },
