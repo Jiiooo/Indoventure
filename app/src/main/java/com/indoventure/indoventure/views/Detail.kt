@@ -49,6 +49,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -71,7 +72,7 @@ fun DetailScreen(
         modifier = modifier
     ) {
         DetailContent(
-            onBackClick = {navController.navigateUp()},
+            onBackClick = { navController.navigateUp() },
             destinasiList = newDestiList
         )
     }
@@ -120,7 +121,7 @@ fun DetailContent(
         topBar = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.offset( x = 10.dp, y = 10.dp)
+                modifier = Modifier.offset(x = 10.dp, y = 10.dp)
             ) {
                 IconButton(onClick = onBackClick) {
                     Icon(
@@ -195,7 +196,7 @@ fun DetailContent(
                             }
                         ) {
                             Icon(
-                                tint = Color.White,
+                                tint = if (isFavorite) Color.Red else Color.White,
                                 modifier = modifier
                                     .size(30.dp)
                                     .graphicsLayer {
@@ -232,7 +233,7 @@ fun DetailContent(
                             .height(75.dp)
                             .offset(y = 45.dp)
                             .padding(horizontal = 20.dp)
-                    ){
+                    ) {
                         TextButton(
                             onClick =
                             {
@@ -250,7 +251,7 @@ fun DetailContent(
                                 .background(buttonColor1)
                                 .height(35.dp)
                         ) {
-                            Text(text = "Detail",color = textColor1)
+                            Text(text = "Detail", color = textColor1)
                         }
                         TextButton(onClick = {
                             buttonColor1 = Color.Transparent
@@ -268,7 +269,7 @@ fun DetailContent(
                                 .height(35.dp)
                                 .clip(RoundedCornerShape(radius))
                         ) {
-                            Text(text = "Lokasi",color = textColor2)
+                            Text(text = "Lokasi", color = textColor2)
                         }
                         TextButton(onClick = {
                             buttonColor3 = Color.White
@@ -285,7 +286,7 @@ fun DetailContent(
                                 .background(buttonColor3)
                                 .height(35.dp)
                         ) {
-                            Text(text = "Ulasan",color = textColor3)
+                            Text(text = "Ulasan", color = textColor3)
                         }
                     }
                     AnimatedVisibility(
@@ -301,7 +302,7 @@ fun DetailContent(
                             modifier = Modifier
                                 .background(Color.White)
                                 .padding(20.dp)
-                        ){
+                        ) {
                             Column {
                                 Text(
                                     text = "Tentang :",
@@ -318,7 +319,7 @@ fun DetailContent(
                                         fontWeight = FontWeight(500),
                                         color = Color.Black
                                     ),
-                                    modifier = Modifier.offset( y = 15.dp)
+                                    modifier = Modifier.offset(y = 15.dp)
                                 )
                             }
                         }
@@ -329,7 +330,8 @@ fun DetailContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(300.dp)
-                            .clip(RoundedCornerShape(15.dp))) {
+                            .clip(RoundedCornerShape(15.dp)
+                            )) {
                         Box(
                             contentAlignment = Alignment.TopCenter,
                             modifier = Modifier.background(Color.White)
@@ -347,7 +349,7 @@ fun DetailContent(
                         Box(
                             contentAlignment = Alignment.TopCenter,
                             modifier = Modifier.background(Color.White)
-                        ){
+                        ) {
                             Text(
                                 text = "Ulasan",
                                 style = TextStyle(
@@ -363,4 +365,10 @@ fun DetailContent(
             }
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun DetailScreenPrev() {
+    DetailScreen(destinasiId = 1, navController = NavController(LocalContext.current))
 }
