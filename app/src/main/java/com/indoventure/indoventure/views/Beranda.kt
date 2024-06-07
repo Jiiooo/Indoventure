@@ -65,6 +65,7 @@ import com.indoventure.indoventure.data.DummyData
 import com.indoventure.indoventure.ui.theme.poppinsFontFamily
 import com.indoventure.indoventure.views.components.BerandaItem
 
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Beranda(
@@ -72,6 +73,7 @@ fun Beranda(
     modifier: Modifier = Modifier,
     desti: List<Destinasi> = DummyData.ListDestinasi,
 ) {
+
     val showMenu = remember { mutableStateOf(false) }
     var isVisible1 by remember {
         mutableStateOf(false)
@@ -82,26 +84,26 @@ fun Beranda(
             TopAppBar(
                 title = {
                     Row{
-                    Text(
-                        text = "Indo",
-                        style = TextStyle(
-                            fontFamily = poppinsFontFamily,
-                            fontSize = 26.sp,
-                            fontWeight = FontWeight(600),
-                            color = Color(0xFF0A385C)
+                        Text(
+                            text = "Indo",
+                            style = TextStyle(
+                                fontFamily = poppinsFontFamily,
+                                fontSize = 26.sp,
+                                fontWeight = FontWeight(600),
+                                color = Color(0xFF0A385C)
+                            )
                         )
-                    )
-                    Text(
-                        text = "venture",
-                        style = TextStyle(
-                            fontFamily = poppinsFontFamily,
-                            fontSize = 26.sp,
-                            fontWeight = FontWeight(600),
-                            color = Color(0xFF41D0FE)
+                        Text(
+                            text = "venture",
+                            style = TextStyle(
+                                fontFamily = poppinsFontFamily,
+                                fontSize = 26.sp,
+                                fontWeight = FontWeight(600),
+                                color = Color(0xFF41D0FE)
+                            )
                         )
-                    )
-                }
-                        },
+                    }
+                },
                 actions = {
                     IconButton(onClick = {showMenu.value = true}) {
                         Icon(imageVector = Icons.Default.FilterList, contentDescription = "Menu")
@@ -175,7 +177,7 @@ fun Beranda(
         ) {
             items(desti, key = { it.id }){
                 BerandaItem(destinasi = it, modifier = Modifier.padding(horizontal = 16.dp)) { id ->
-                navController.navigate(Screen.Detail.route + "/$id")
+                    navController.navigate(Screen.Detail.route + "/$id")
                 }
             }
         }
@@ -208,4 +210,4 @@ fun test(){
                 webView = this
             }
         })
-    }
+}
