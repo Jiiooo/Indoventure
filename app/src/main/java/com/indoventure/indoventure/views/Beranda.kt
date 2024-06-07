@@ -100,7 +100,7 @@ fun Beranda(
                                 )
                             },
                             text = { Text(text = "Situs Budaya") },
-                            onClick = { navController.navigate(Screen.Budaya.route) },
+                            onClick = { navController.navigate(Screen.Budaya.route) }
                         )
                         DropdownMenuItem(
                             trailingIcon = {
@@ -110,7 +110,7 @@ fun Beranda(
                                 )
                             },
                             text = { Text(text = "Cagar Alam") },
-                            onClick = { /*TODO*/ }
+                            onClick = { navController.navigate(Screen.Alam.route) }
                         )
                         DropdownMenuItem(
                             trailingIcon = {
@@ -120,7 +120,7 @@ fun Beranda(
                                 )
                             },
                             text = { Text(text = "Pantai") },
-                            onClick = { /*TODO*/ }
+                            onClick = { navController.navigate(Screen.Pantai.route) },
                         )
                         DropdownMenuItem(
                             trailingIcon = {
@@ -130,7 +130,57 @@ fun Beranda(
                                 )
                             },
                             text = { Text(text = "Wisata Religi") },
-                            onClick = {  }
+                            onClick = { navController.navigate(Screen.Religi.route) },
+                        )
+                        DropdownMenuItem(
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Home,
+                                    contentDescription = ""
+                                )
+                            },
+                            text = { Text(text = "Pusat Perbelanjaan") },
+                            onClick = { navController.navigate(Screen.Mall.route) },
+                        )
+                        DropdownMenuItem(
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Home,
+                                    contentDescription = ""
+                                )
+                            },
+                            text = { Text(text = "Wisata Kuliner") },
+                            onClick = { navController.navigate(Screen.Restoran.route) },
+                        )
+                        DropdownMenuItem(
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Home,
+                                    contentDescription = ""
+                                )
+                            },
+                            text = { Text(text = "Tempat Olahraga") },
+                            onClick = { navController.navigate(Screen.Gym.route) },
+                        )
+                        DropdownMenuItem(
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Home,
+                                    contentDescription = ""
+                                )
+                            },
+                            text = { Text(text = "Taman Hiburan") },
+                            onClick = { navController.navigate(Screen.THiburan.route) },
+                        )
+                        DropdownMenuItem(
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Home,
+                                    contentDescription = ""
+                                )
+                            },
+                            text = { Text(text = "Penginapan") },
+                            onClick = { navController.navigate(Screen.Hotel.route) },
                         )
                     }
                 }
