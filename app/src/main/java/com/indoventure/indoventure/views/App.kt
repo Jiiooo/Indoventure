@@ -81,6 +81,30 @@ fun App(
             composable(Screen.Budaya.route) {
                 Budaya(navController)
             }
+            composable(Screen.Alam.route) {
+                Alam(navController)
+            }
+            composable(Screen.Religi.route) {
+                Religi(navController)
+            }
+            composable(Screen.Pantai.route) {
+                Pantai(navController)
+            }
+            composable(Screen.THiburan.route) {
+                THiburan(navController)
+            }
+            composable(Screen.Gym.route) {
+                Gym(navController)
+            }
+            composable(Screen.Hotel.route) {
+                Hotel(navController)
+            }
+            composable(Screen.Restoran.route) {
+                Kuliner(navController)
+            }
+            composable(Screen.Mall.route) {
+                Mall(navController)
+            }
             composable(Screen.SignUpScreen.route) {
                 SignUpScreen(
                     onSignUpClick = { navController.navigate(Screen.LoginScreen.route) },
