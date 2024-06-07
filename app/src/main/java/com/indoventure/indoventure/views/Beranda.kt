@@ -1,20 +1,14 @@
 package com.indoventure.indoventure.views
 
 import android.annotation.SuppressLint
-import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -24,25 +18,19 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.filled.Android
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SearchBar
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -51,14 +39,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavController
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
-import com.indoventure.indoventure.R
 import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.data.Destinasi
 import com.indoventure.indoventure.data.DummyData
@@ -76,7 +60,6 @@ fun Beranda(
     var isVisible1 by remember {
         mutableStateOf(false)
     }
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -154,15 +137,16 @@ fun Beranda(
             )
         },
         floatingActionButton = {
-            IconButton(onClick = {isVisible1 = !isVisible1},
-                modifier = Modifier
-                    .background(Color.Black)
-                    .clip(RoundedCornerShape(20.dp))) {
+            Box(modifier = Modifier
+                    .clickable {isVisible1 = !isVisible1}
+                    .width(50.dp)
+                    .height(50.dp)
+                .clip(RoundedCornerShape(45.dp))
+                    ) {
                 Icon(
                     imageVector = Icons.Default.Android,
                     contentDescription = "Arrow Back",
-                    modifier = Modifier
-                        .size(70.dp),
+                    modifier = Modifier.size(50.dp).background(Color(0xFF146CB3)).padding(5.dp),
                     Color.White
                 )
             }
