@@ -2,8 +2,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
     alias(libs.plugins.googleGmsGoogleServices)
-    id ("kotlin-kapt")
-    id ("com.google.dagger.hilt.android")
+//    id ("kotlin-kapt")
+//    id ("com.google.dagger.hilt.android")
 }
 
 android {
@@ -87,11 +87,11 @@ dependencies {
     implementation (libs.maps.compose)
 
     // hilt
-    implementation ("com.google.dagger:hilt-android:2.48.1")
-    kapt ("com.google.dagger:hilt-compiler:2.48.1")
-    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+//    implementation (libs.hilt.android)
+//    kapt (libs.hilt.compiler)
+//    implementation(libs.androidx.hilt.navigation.compose)
 
     // firebase
     // google auth
-    implementation("com.google.android.gms:play-services-auth:21.2.0")
+//    implementation(libs.play.services.auth)
 }
