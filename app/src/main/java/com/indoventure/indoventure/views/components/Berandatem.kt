@@ -86,7 +86,7 @@ fun BerandaItem(
                 .offset(x = 130.dp, y = -215.dp)
         ) {
             Icon(
-                tint = Color.Red,
+                tint = if (isFavorite) Color.Red else Color.White,
                 modifier = modifier
                     .size(100.dp)
                     .graphicsLayer {
@@ -102,7 +102,7 @@ fun BerandaItem(
             )
         }
         Box(
-            modifier = Modifier.offset( x = 0.dp, y = 170.dp)
+            modifier = Modifier.offset(x = 0.dp, y = 170.dp)
         ) {
             OutlinedCard(
                 modifier = modifier
@@ -135,8 +135,7 @@ fun BerandaItem(
                                 color = Color(0xAB0D3C6B),
                             ),
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.width(80.dp)
-                            ,
+                            modifier = Modifier.width(80.dp),
                             maxLines = 1
                         )
                         IconToggleButton(
