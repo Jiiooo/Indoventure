@@ -19,7 +19,6 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         setContent {
             IndoventureAppTheme {
-                MaterialTheme(colorScheme = MaterialTheme.colorScheme, typography = MaterialTheme.typography, shapes = MaterialTheme.shapes, content = {})
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.surface
