@@ -37,9 +37,3 @@ fun MapsScreen() {
         }
     }
 }
-
-@Preview(showBackground = true)
-@Composable
-private fun MapsPrev() {
-    MapsScreen()
-}
