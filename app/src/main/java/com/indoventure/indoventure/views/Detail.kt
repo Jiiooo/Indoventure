@@ -195,7 +195,7 @@ fun DetailContent(
                             }
                         ) {
                             Icon(
-                                tint = Color.White,
+                                tint = if (isFavorite) Color.Red else Color.White, // Change color here
                                 modifier = modifier
                                     .size(30.dp)
                                     .graphicsLayer {
@@ -210,6 +210,7 @@ fun DetailContent(
                                 contentDescription = null
                             )
                         }
+
                     }
                     Text(
                         text = "${destinasiList[0].lokasi}",
