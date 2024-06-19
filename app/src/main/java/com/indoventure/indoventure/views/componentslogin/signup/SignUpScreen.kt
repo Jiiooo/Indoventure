@@ -5,8 +5,10 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,11 +36,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.indoventure.indoventure.ui.theme.interFontFamily
+import com.indoventure.indoventure.views.App
 import com.indoventure.indoventure.views.componentslogin.login.defaultPadding
 import com.indoventure.indoventure.views.componentslogin.components.HeaderText
 import com.indoventure.indoventure.views.componentslogin.components.LoginTextField
@@ -68,7 +78,8 @@ fun SignUpScreen(
 
 
     Column(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(defaultPadding),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -81,30 +92,32 @@ fun SignUpScreen(
         }
         HeaderText(
             text = "Sign Up",
-            modifier = Modifier.padding(vertical = defaultPadding)
+            modifier = Modifier
+                .padding(vertical = defaultPadding)
                 .align(alignment = Alignment.Start)
         )
+
         LoginTextField(
             value = firstName,
             onValueChange = onFirstNameChange,
             labelText = "First Name",
             modifier = Modifier.fillMaxWidth()
         )
-//        Spacer(Modifier.height(defaultPadding))
+        Spacer(Modifier.height(defaultPadding))
         LoginTextField(
             value = lastName,
             onValueChange = onLastNameChange,
             labelText = "Last Name",
             modifier = Modifier.fillMaxWidth()
         )
-//        Spacer(Modifier.height(defaultPadding))
+        Spacer(Modifier.height(defaultPadding))
         LoginTextField(
             value = email,
             onValueChange = onEmailChange,
             labelText = "Email",
             modifier = Modifier.fillMaxWidth()
         )
-//        Spacer(Modifier.height(defaultPadding))
+        Spacer(Modifier.height(defaultPadding))
         OutlinedTextField(
             shape = RoundedCornerShape(30),
             value = password,
@@ -127,7 +140,7 @@ fun SignUpScreen(
                 Icon(imageVector = Icons.Default.Lock, contentDescription = null)
             }
         )
-//        Spacer(Modifier.height(defaultPadding))
+        Spacer(Modifier.height(defaultPadding))
         OutlinedTextField(
             shape = RoundedCornerShape(30),
             value = Confirmpassword,
@@ -150,7 +163,7 @@ fun SignUpScreen(
                 Icon(imageVector = Icons.Default.Lock, contentDescription = null)
             }
         )
-//        Spacer(Modifier.height(defaultPadding))
+        Spacer(Modifier.height(defaultPadding))
         Row(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
@@ -205,13 +218,18 @@ fun SignUpScreen(
             modifier = Modifier.fillMaxWidth(),
             enabled = isFieldsNotEmpty,
         ) {
-            Text("Sign Up")
+            Text("Sign Up",style = TextStyle(
+                fontFamily = interFontFamily,
+                fontSize = 15.sp,
+                fontWeight = FontWeight(500),
+            )
+            )
         }
 //        Spacer(Modifier.height(defaultPadding))
         val singTx = "Sign In"
         val signInAnnotation = buildAnnotatedString {
             withStyle(SpanStyle(color = MaterialTheme.colorScheme.onBackground)) {
-                append("Already have an account?")
+                append("Already have an account?",)
             }
             append("  ")
             withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary)) {
@@ -234,3 +252,14 @@ fun SignUpScreen(
 
     }
 }
+
+@Preview(showBackground = true)
+@Composable
+private fun SignupPrev() {
+    SignUpScreen(
+        onSignUpClick = { /*TODO*/ },
+        onLoginClick = { /*TODO*/ },
+        onPolicyClick = { /*TODO*/ }) {
+    }
+}
+

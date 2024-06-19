@@ -49,7 +49,7 @@ fun AddDestinationScreen(navController: NavHostController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = "Add Destination") },
+                title = { Text(text = "Tambah Destinasi") },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigate("beranda") }) {
                         Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBackIos, contentDescription = "Back")
@@ -169,7 +169,7 @@ fun AddDestinationScreen(navController: NavHostController) {
                     label = { Text("Masukkan alamat wisata") }
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(30.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

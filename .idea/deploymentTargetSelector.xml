@@ -4,7 +4,7 @@
     <selectionStates>
       <SelectionState runConfigName="Apk Default">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2024-06-13T19:52:44.380407900Z">
+        <DropdownSelection timestamp="2024-06-19T04:23:27.576476200Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\HP\.android\avd\Copy_2_of_Resizable_Experimental_API_34.avd" />
