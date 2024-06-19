@@ -36,7 +36,7 @@ fun HeaderText(
         Text(
             text = text,
             style = TextStyle(
-                fontSize = 48.sp,
+                fontSize = 55.sp,
                 fontFamily = poppinsFontFamily,
                 fontWeight = FontWeight(800),
                 color = Color(0xFF0A385C),

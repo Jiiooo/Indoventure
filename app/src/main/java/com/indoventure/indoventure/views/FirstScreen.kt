@@ -139,7 +139,7 @@ fun First(navController: NavController) {
                         onClick = { navController.navigate("Login") },
                         shape = MaterialTheme.shapes.large,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF056D8A)
+                            containerColor = Color(0xFF056D8A )
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -182,7 +182,7 @@ fun First(navController: NavController) {
                             .height(52.dp)
                     ) {
                         Text(
-                            text = "Masuk sebagai Tamu ",
+                            text = "Masuk sebagai tamu ",
                             style = TextStyle(
                                 fontSize = 19.sp,
                                 lineHeight = 15.4.sp,

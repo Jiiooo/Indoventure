@@ -40,7 +40,14 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+import com.indoventure.indoventure.ui.theme.interFontFamily
+import com.indoventure.indoventure.ui.theme.poppinsFontFamily
 
 val defaultPadding = 16.dp
 @Composable
@@ -61,6 +68,7 @@ fun LoginScreen(onLoginClick: () -> Unit, onSignUpClick: () -> Unit) {
     ) {
         HeaderText(
             text = "Login",
+
             modifier = Modifier
                 .padding(vertical = 40.dp)
                 .align(alignment = Alignment.Start)
@@ -106,10 +114,22 @@ fun LoginScreen(onLoginClick: () -> Unit, onSignUpClick: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Checkbox(checked = checked, onCheckedChange = onCheckedChange)
-                Text("Ingat saya")
+                Text(
+                    "Ingat saya",
+                    style = TextStyle(
+                        fontFamily = interFontFamily,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight(500),
+                    ),
+                )
             }
             TextButton(onClick = {}) {
-                Text("Lupa kata sandi?")
+                Text("Lupa kata sandi?",
+                    style = TextStyle(
+                    fontFamily = interFontFamily,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight(500),
+                ),)
             }
         }
 
@@ -126,13 +146,34 @@ fun LoginScreen(onLoginClick: () -> Unit, onSignUpClick: () -> Unit) {
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Belum punya akun?")
+            Text(
+                "Belum punya akun?",
+                style = TextStyle(
+                    fontFamily = interFontFamily,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight(500),
+                )
+            )
             TextButton(onClick = onSignUpClick) {
-                Text("Daftar sekarang")
+                Text(
+                    "Daftar sekarang",
+                    style = TextStyle(
+                        fontFamily = interFontFamily,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight(500),
+                    )
+                )
             }
 
         }
-        Text("Atau masuk dengan :")
+        Text(
+            "Atau masuk dengan :",
+            style = TextStyle(
+                fontFamily = interFontFamily,
+                fontSize = 15.sp,
+                fontWeight = FontWeight(500),
+            )
+        )
             Spacer(modifier = Modifier.height(16.dp))
             Row(
                 horizontalArrangement = Arrangement.Center,
