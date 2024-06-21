@@ -62,6 +62,7 @@ fun ProfileScreen(navController: NavHostController) {
             content = { paddingValues ->
                 Column(
                     modifier = Modifier
+                        .verticalScroll(rememberScrollState())
                         .fillMaxSize()
                         .padding(paddingValues)
                         .padding(horizontal = 38.dp),
@@ -163,6 +164,7 @@ fun EditProfileScreen(onBack: () -> Unit) {
         content = { paddingValues ->
             Column(
                 modifier = Modifier
+                    .verticalScroll(rememberScrollState())
                     .fillMaxSize()
                     .padding(paddingValues)
                     .padding(horizontal = 16.dp),
@@ -185,7 +187,10 @@ fun EditProfileScreen(onBack: () -> Unit) {
                     label = { Text("Nama") },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.2f), shape = RoundedCornerShape(25))
+                        .background(
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.2f),
+                            shape = RoundedCornerShape(25)
+                        )
                 )
 
                 OutlinedTextField(
@@ -195,7 +200,10 @@ fun EditProfileScreen(onBack: () -> Unit) {
                     label = { Text("Email") },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.2f), shape = RoundedCornerShape(25))
+                        .background(
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.2f),
+                            shape = RoundedCornerShape(25)
+                        )
                 )
                 OutlinedTextField(
                     shape = RoundedCornerShape(25),
@@ -204,7 +212,10 @@ fun EditProfileScreen(onBack: () -> Unit) {
                     label = { Text("No. Hp") },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.2f), shape = RoundedCornerShape(25))
+                        .background(
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.2f),
+                            shape = RoundedCornerShape(25)
+                        )
                 )
 
                 OutlinedTextField(
@@ -225,7 +236,10 @@ fun EditProfileScreen(onBack: () -> Unit) {
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.2f), shape = RoundedCornerShape(25)),
+                        .background(
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.2f),
+                            shape = RoundedCornerShape(25)
+                        ),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 )
                 Spacer(modifier = Modifier.height(35.dp))

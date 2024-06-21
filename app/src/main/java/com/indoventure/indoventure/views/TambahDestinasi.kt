@@ -6,7 +6,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.filled.Delete
@@ -60,6 +62,7 @@ fun AddDestinationScreen(navController: NavHostController) {
         content = { paddingValues ->
             Column(
                 modifier = Modifier
+                    .verticalScroll(rememberScrollState())
                     .fillMaxSize()
                     .padding(paddingValues)
                     .padding(16.dp),
@@ -96,13 +99,16 @@ fun AddDestinationScreen(navController: NavHostController) {
                                             },
                                             modifier = Modifier
                                                 .align(Alignment.TopEnd)
-                                                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f), shape = RoundedCornerShape(50))
+                                                .background(
+                                                    MaterialTheme.colorScheme.surface.copy(
+                                                        alpha = 0.8f
+                                                    ), shape = RoundedCornerShape(50)
+                                                )
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Delete,
                                                 contentDescription = "Delete Image",
                                                 tint = Color.Red
-
                                             )
                                         }
                                     }
@@ -140,7 +146,10 @@ fun AddDestinationScreen(navController: NavHostController) {
                     onValueChange = { namaWisata = TextFieldValue(it) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.2f), shape = RoundedCornerShape(8.dp)),
+                        .background(
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.2f),
+                            shape = RoundedCornerShape(8.dp)
+                        ),
 
                     label = { Text("Nama wisata") }
                 )
