@@ -40,7 +40,7 @@ fun DisimpanItem(
                 modifier.clip(RoundedCornerShape(15.dp, 15.dp))
             ) {
                 Image(
-                    painter = painterResource(id = destinasi.photo),
+                    painter = painterResource(id = destinasi.photos[0]),
                     contentDescription = "First view",
                     contentScale = ContentScale.Crop,
                     modifier = modifier
@@ -48,7 +48,7 @@ fun DisimpanItem(
                         .padding(1.dp)
                 )
                 Image(
-                    painter = painterResource(id = destinasi.photo),
+                    painter = painterResource(id = destinasi.photos[0]),
                     contentDescription = "First view",
                     contentScale = ContentScale.Crop,
                     modifier = modifier
@@ -58,7 +58,7 @@ fun DisimpanItem(
             }
             Row {
                 Image(
-                    painter = painterResource(id = destinasi.photo),
+                    painter = painterResource(id = destinasi.photos[0]),
                     contentDescription = "First view",
                     contentScale = ContentScale.Crop,
                     modifier = modifier
@@ -66,7 +66,7 @@ fun DisimpanItem(
                         .padding(1.dp)
                 )
                 Image(
-                    painter = painterResource(id = destinasi.photo),
+                    painter = painterResource(id = destinasi.photos[0]),
                     contentDescription = "First view",
                     contentScale = ContentScale.Crop,
                     modifier = modifier
@@ -78,12 +78,12 @@ fun DisimpanItem(
         }
     }
 
-@Preview(showBackground = true)
-@Composable
-private fun Prev() {
-    IndoventureAppTheme{
-        DisimpanItem( destinasi = Destinasi(1, "Candi Borobudur","", "Budaya", "Jogja", R.drawable.a3),
-            onItemClicked = { })
-    }
-
-}
+//@Preview(showBackground = true)
+//@Composable
+//private fun Prev() {
+//    IndoventureAppTheme{
+//        DisimpanItem( destinasi = Destinasi(1, "Candi Borobudur","", "Budaya", "Jogja", R.drawable.a3),
+//            onItemClicked = { })
+//    }
+//
+//}

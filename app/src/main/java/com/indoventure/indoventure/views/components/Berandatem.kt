@@ -69,7 +69,7 @@ fun BerandaItem(
         contentAlignment = Alignment.Center
     ) {
         Image(
-            painter = painterResource(id = destinasi.photo),
+            painter = painterResource(id = destinasi.photos[0]), // Mengambil gambar pertama dari daftar photos
             contentDescription = "First view",
             contentScale = ContentScale.Crop,
             modifier = modifier
@@ -88,7 +88,7 @@ fun BerandaItem(
             Icon(
                 tint = if (isFavorite) Color.Red else Color.White,
                 modifier = modifier
-                    .size(80.dp)
+                    .size(30.dp)
                     .graphicsLayer {
                         scaleX = 1.3f
                         scaleY = 1.3f
@@ -257,15 +257,3 @@ fun BerandaItem(
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun BerandaItemPreview() {
-    IndoventureAppTheme{
-        BerandaItem(
-            destinasi = Destinasi(1, "Candi Borobudur","", "Budaya", "Jogja", R.drawable.a3),
-            onItemClicked = { id ->
-                println("Destinasi : $id")
-            }
-        )
-    }
-}

@@ -5,7 +5,11 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -77,6 +81,9 @@ fun DetailContent(
     // State for fullscreen map
     var isFullScreenMap by remember { mutableStateOf(false) }
 
+    // State for selected photo
+    var selectedPhoto by remember { mutableStateOf(destinasiList[0].photos[0]) }
+
     Scaffold(
         topBar = {
             if (!isFullScreenMap) {
@@ -110,16 +117,49 @@ fun DetailContent(
                     .verticalScroll(rememberScrollState())
                     .fillMaxSize()
             ) {
-                AsyncImage(
-                    model = ImageRequest.Builder(LocalContext.current)
-                        .data(destinasiList[0].photo)
-                        .build(),
-                    contentDescription = null,
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(460.dp)
-                )
+                Box {
+                    AsyncImage(
+                        model = ImageRequest.Builder(LocalContext.current)
+                            .data(selectedPhoto)
+                            .build(),
+                        contentDescription = null,
+                        contentScale = ContentScale.FillBounds,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(460.dp)
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        LazyColumn(verticalArrangement = Arrangement.Bottom,
+                            modifier = Modifier
+                                .width(100.dp)
+                                .height(450.dp)
+                                .padding(vertical = 8.dp, horizontal = 16.dp)
+
+
+                        ) {
+                            items(destinasiList[0].photos) { photo ->
+                                AsyncImage(
+                                    model = ImageRequest.Builder(LocalContext.current)
+                                        .data(photo)
+                                        .build(),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(80.dp)
+                                        .padding(horizontal = 4.dp, vertical = 4.dp)
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .clickable {
+                                            selectedPhoto = photo
+                                        }
+                                )
+                            }
+                        }
+                    }
+                }
                 Card(
                     modifier = modifier.fillMaxSize(),
                     elevation = CardDefaults.cardElevation(10.dp),

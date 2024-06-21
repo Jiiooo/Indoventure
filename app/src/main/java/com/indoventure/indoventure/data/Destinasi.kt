@@ -6,5 +6,5 @@ data class Destinasi(
     val detail : String,
     val kategori : String,
     val lokasi : String,
-    val photo : Int
+    val photos: List<Int>,
 )

@@ -71,7 +71,7 @@ fun BudayaItem(
                 ) {
                     Column {
                         Image(
-                            painter = painterResource(id = destinasi.photo),
+                            painter = painterResource(id = destinasi.photos[0]),
                             contentDescription = "First view",
                             contentScale = ContentScale.Crop,
                             modifier = modifier
@@ -144,14 +144,14 @@ fun BudayaItem(
             }
         }
 
-    @Preview(showBackground = true)
-    @Composable
-    private fun RekomendasiPrev() {
-        IndoventureAppTheme{
-            BudayaItem( destinasi = Destinasi(1, "Candi Borobudur","", "Budaya", "", R.drawable.a3),
-                onItemClicked = { id ->
-                    println("Destinasi : $id")
-                })
-        }
-
-    }
+//    @Preview(showBackground = true)
+//    @Composable
+//    private fun RekomendasiPrev() {
+//        IndoventureAppTheme{
+//            BudayaItem( destinasi = Destinasi(1, "Candi Borobudur","", "Budaya", "", R.drawable.a3),
+//                onItemClicked = { id ->
+//                    println("Destinasi : $id")
+//                })
+//        }
+//
+//    }

@@ -57,7 +57,7 @@ fun RekomendasiItem(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
             Image(
-                painter = painterResource(id = destinasi.photo),
+                painter = painterResource(id = destinasi.photos[0]),
                 contentDescription = "First view",
                 contentScale = ContentScale.Crop,
                 modifier = modifier
@@ -130,14 +130,14 @@ fun RekomendasiItem(
         }
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun RekomendasiPrev() {
-    IndoventureAppTheme{
-        RekomendasiItem( destinasi = Destinasi(1, "Candi Borobudur","", "Budaya", "Jogja", R.drawable.a3),
-            onItemClicked = { id ->
-                println("Destinasi : $id")
-            })
-    }
-
-}
+//@Preview(showBackground = true)
+//@Composable
+//private fun RekomendasiPrev() {
+//    IndoventureAppTheme{
+//        RekomendasiItem( destinasi = Destinasi(1, "Candi Borobudur","", "Budaya", "Jogja", R.drawable.a3),
+//            onItemClicked = { id ->
+//                println("Destinasi : $id")
+//            })
+//    }
+//
+//}
