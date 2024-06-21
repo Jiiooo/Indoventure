@@ -253,6 +253,7 @@ fun DetailContent(
                             enter = fadeIn() + expandVertically(),
                             modifier = Modifier
                                 .fillMaxSize()
+                                .padding(top = 40.dp, bottom = 100.dp)
                                 .clip(RoundedCornerShape(15.dp))
                         ) {
                             Box(
@@ -287,7 +288,8 @@ fun DetailContent(
                             enter = fadeIn() + expandVertically(),
                             modifier = Modifier
                                 .fillMaxSize()
-                                .height(300.dp)
+                                .height(500.dp)
+                                .padding(top = 40.dp, bottom = 100.dp)
                                 .clip(RoundedCornerShape(15.dp))
                         ) {
                             Box(
@@ -308,6 +310,7 @@ fun DetailContent(
                             enter = fadeIn() + expandVertically(),
                             modifier = Modifier
                                 .fillMaxSize()
+                                .padding(top = 40.dp, bottom = 100.dp)
                                 .clip(RoundedCornerShape(15.dp))
                         ) {
                             Box(

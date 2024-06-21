@@ -88,7 +88,7 @@ fun BerandaItem(
             Icon(
                 tint = if (isFavorite) Color.Red else Color.White,
                 modifier = modifier
-                    .size(100.dp)
+                    .size(80.dp)
                     .graphicsLayer {
                         scaleX = 1.3f
                         scaleY = 1.3f
