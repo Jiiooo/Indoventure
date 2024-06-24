@@ -46,13 +46,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.indoventure.indoventure.data.model.Budaya
 import com.indoventure.indoventure.data.model.Destinasi
 import com.indoventure.indoventure.ui.theme.montserratFontFamily
 import com.indoventure.indoventure.ui.theme.poppinsFontFamily
 
 @Composable
 fun BerandaItem(
-    destinasi: Destinasi,
+    budaya: Budaya,
     modifier: Modifier = Modifier,
     onItemClicked: (Int) -> Unit
 ) {
@@ -64,7 +65,7 @@ fun BerandaItem(
         contentAlignment = Alignment.Center
     ) {
         Image(
-            painter = painterResource(id = destinasi.photos[0]), // Mengambil gambar pertama dari daftar photos
+            painter = painterResource(id = budaya.photos[0]), // Mengambil gambar pertama dari daftar photos
             contentDescription = "First view",
             contentScale = ContentScale.Crop,
             modifier = modifier
@@ -122,7 +123,7 @@ fun BerandaItem(
                             .height(40.dp)
                     ) {
                         Text(
-                            text = destinasi.kategori,
+                            text = budaya.kategori,
                             style = TextStyle(
                                 fontSize = 18.sp,
                                 fontFamily = poppinsFontFamily,
@@ -133,29 +134,29 @@ fun BerandaItem(
                             modifier = Modifier.width(80.dp),
                             maxLines = 1
                         )
-                        IconToggleButton(
-                            checked = isStark,
-                            onCheckedChange = {
-                                isStark = !isStark
-                            },
-                            modifier = Modifier.size(60.dp)
-                        ) {
-                            Icon(
-                                tint = Color.Black,
-                                modifier = modifier
-                                    .size(60.dp)
-                                    .graphicsLayer {
-                                        scaleX = 1.3f
-                                        scaleY = 1.3f
-                                    },
-                                imageVector = if (isStark) {
-                                    Icons.Filled.Bookmark
-                                } else {
-                                    Icons.Outlined.BookmarkBorder
-                                },
-                                contentDescription = null
-                            )
-                        }
+//                        IconToggleButton(
+//                            checked = isStark,
+//                            onCheckedChange = {
+//                                isStark = !isStark
+//                            },
+//                            modifier = Modifier.size(60.dp)
+//                        ) {
+//                            Icon(
+//                                tint = Color.Black,
+//                                modifier = modifier
+//                                    .size(60.dp)
+//                                    .graphicsLayer {
+//                                        scaleX = 1.3f
+//                                        scaleY = 1.3f
+//                                    },
+//                                imageVector = if (isStark) {
+//                                    Icons.Filled.Bookmark
+//                                } else {
+//                                    Icons.Outlined.BookmarkBorder
+//                                },
+//                                contentDescription = null
+//                            )
+//                        }
                     }
                     Row(
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -165,7 +166,7 @@ fun BerandaItem(
                             .height(50.dp)
                     ) {
                         Text(
-                            text = destinasi.name,
+                            text = budaya.name,
                             style = TextStyle(
                                 fontSize = 18.sp,
                                 fontFamily = montserratFontFamily),
@@ -177,7 +178,7 @@ fun BerandaItem(
                         horizontalArrangement = Arrangement.Start,
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = modifier
-                            .clickable { onItemClicked(destinasi.id) }
+                            .clickable { onItemClicked(budaya.id) }
                             .fillMaxWidth()
                     ) {
                         Icon(
@@ -186,7 +187,7 @@ fun BerandaItem(
                             contentDescription = "Star"
                         )
                         Text(
-                            text = destinasi.lokasi,
+                            text = budaya.lokasi,
                             style = TextStyle(
                                 fontSize = 12.sp,
                                 fontFamily = montserratFontFamily),
@@ -222,31 +223,31 @@ fun BerandaItem(
                     }
                 }
             }
-            IconToggleButton(
-                checked = isSave,
-                onCheckedChange = {
-                    isSave = !isSave
-                },
-                modifier = modifier
-                    .size(60.dp)
-                    .offset(x = 210.dp, y = 35.dp)
-            ) {
-                Icon(
-                    tint = Color.Black,
-                    modifier = modifier
-                        .size(70.dp)
-                        .graphicsLayer {
-                            scaleX = 1.3f
-                            scaleY = 1.3f
-                        },
-                    imageVector = if (isSave) {
-                        Icons.Filled.Star
-                    } else {
-                        Icons.Outlined.StarBorder
-                    },
-                    contentDescription = null
-                )
-            }
+//            IconToggleButton(
+//                checked = isSave,
+//                onCheckedChange = {
+//                    isSave = !isSave
+//                },
+//                modifier = modifier
+//                    .size(60.dp)
+//                    .offset(x = 210.dp, y = 35.dp)
+//            ) {
+//                Icon(
+//                    tint = Color.Black,
+//                    modifier = modifier
+//                        .size(70.dp)
+//                        .graphicsLayer {
+//                            scaleX = 1.3f
+//                            scaleY = 1.3f
+//                        },
+//                    imageVector = if (isSave) {
+//                        Icons.Filled.Star
+//                    } else {
+//                        Icons.Outlined.StarBorder
+//                    },
+//                    contentDescription = null
+//                )
+//            }
 
         }
     }

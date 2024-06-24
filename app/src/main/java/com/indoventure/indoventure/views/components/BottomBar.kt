@@ -66,12 +66,12 @@ fun BottomBar(
                 screen = Screen.Tambah,
 
                 ),
-            NavigationItem(
-                title = stringResource(id = R.string.disimpan),
-                icon = Icons.Filled.BookmarkBorder,
-                screen = Screen.Disimpan,
-
-                ),
+//            NavigationItem(
+//                title = stringResource(id = R.string.disimpan),
+//                icon = Icons.Filled.BookmarkBorder,
+//                screen = Screen.Disimpan,
+//
+//                ),
             NavigationItem(
                 title = stringResource(id = R.string.akun),
                 icon = Icons.Outlined.AccountCircle ,

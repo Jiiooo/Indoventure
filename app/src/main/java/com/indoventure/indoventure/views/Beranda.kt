@@ -54,6 +54,7 @@ import com.indoventure.indoventure.R
 import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.data.model.Destinasi
 import com.indoventure.indoventure.data.DummyData
+import com.indoventure.indoventure.data.model.Budaya
 import com.indoventure.indoventure.ui.theme.poppinsFontFamily
 import com.indoventure.indoventure.views.components.BerandaItem
 
@@ -62,7 +63,7 @@ import com.indoventure.indoventure.views.components.BerandaItem
 fun Beranda(
     navController: NavController,
     modifier: Modifier = Modifier,
-    desti: List<Destinasi> = DummyData.ListDestinasi,
+    desti: List<Budaya> = DummyData.ListBudaya,
 ) {
     val showMenu = remember { mutableStateOf(false) }
     var isVisible1 by remember {
@@ -212,8 +213,8 @@ fun Beranda(
             modifier = modifier.padding(it)
         ) {
             items(desti, key = { it.id }){
-                BerandaItem(destinasi = it, modifier = Modifier.padding(horizontal = 16.dp)) { id ->
-                navController.navigate(Screen.Detail.route + "/$id")
+                BerandaItem(budaya = it, modifier = Modifier.padding(horizontal = 16.dp)) { id ->
+                navController.navigate(Screen.Detail1.route + "/$id")
                 }
             }
         }

@@ -37,7 +37,7 @@ fun MapsScreen(
 ) {
     val context = LocalContext.current
     val fusedLocationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
-    val lokasi = LatLng(-7.607555275157032, 110.203708658232)
+    val lokasi = LatLng(-7.7520169084993595, 110.4914620341562)
     val cameraPositionState = rememberCameraPositionState {
         position = CameraPosition.fromLatLngZoom(lokasi, 17f)
     }

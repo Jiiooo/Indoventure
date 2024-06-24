@@ -38,6 +38,10 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.surface
                 ) {
                     App()
+//                    DetailScreen(
+//                        navController = NavController(LocalContext.current),
+//                        destinasiId = DummyData.ListDestinasi[0].id
+//                    )
                 }
             }
 
