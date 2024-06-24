@@ -1,6 +1,6 @@
-package com.indoventure.indoventure.data
+package com.indoventure.indoventure.data.model
 
-data class Destinasi(
+data class Kuliner(
     val id : Int,
     val name : String,
     val detail : String,

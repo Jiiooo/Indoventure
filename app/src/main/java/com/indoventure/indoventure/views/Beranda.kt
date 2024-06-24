@@ -4,10 +4,9 @@ import android.annotation.SuppressLint
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -20,18 +19,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.AddBusiness
-import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Apartment
 import androidx.compose.material.icons.filled.BeachAccess
 import androidx.compose.material.icons.filled.Bungalow
-import androidx.compose.material.icons.filled.Business
 import androidx.compose.material.icons.filled.Castle
 import androidx.compose.material.icons.filled.ChangeHistory
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.FoodBank
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LocalMovies
-import androidx.compose.material.icons.filled.SportsBar
 import androidx.compose.material.icons.filled.SportsGymnastics
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -49,14 +43,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavController
+import com.indoventure.indoventure.R
 import com.indoventure.indoventure.navigation.Screen
-import com.indoventure.indoventure.data.Destinasi
+import com.indoventure.indoventure.data.model.Destinasi
 import com.indoventure.indoventure.data.DummyData
 import com.indoventure.indoventure.ui.theme.poppinsFontFamily
 import com.indoventure.indoventure.views.components.BerandaItem
@@ -199,19 +195,15 @@ fun Beranda(
             )
         },
         floatingActionButton = {
-            Box(modifier = Modifier
-                    .clickable {isVisible1 = !isVisible1}
-                    .width(50.dp)
-                    .height(50.dp)
-                .clip(RoundedCornerShape(45.dp))
-                    ) {
-                Icon(
-                    imageVector = Icons.Default.Android,
-                    contentDescription = "Arrow Back",
-                    modifier = Modifier.size(50.dp).background(Color(0xFF146CB3)).padding(5.dp),
-                    Color.White
-                )
-            }
+                IconButton(
+                    onClick = {isVisible1 = !isVisible1},
+                    modifier = Modifier.size(50.dp)
+                        .background(Color(0xFF146CB3))
+                        .clip(RoundedCornerShape(45.dp))
+                        .padding(5.dp),
+                ) {
+                    Image(painter = painterResource(id = R.drawable.chatbot), contentDescription = "Chatbot", modifier = Modifier.size(50.dp))
+                }
         },
         modifier = modifier
     ) {
@@ -238,6 +230,26 @@ fun Beranda(
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun test(){
+//    var url by remember { mutableStateOf("file:///android_asset/chat.html") }
+//
+//    AndroidView(
+//        factory = {
+//            WebView(it).apply {
+//                layoutParams = ViewGroup.LayoutParams(
+//                    ViewGroup.LayoutParams.MATCH_PARENT,
+//                    ViewGroup.LayoutParams.MATCH_PARENT
+//                )
+//                webViewClient = WebViewClient()
+//                settings.javaScriptEnabled = true
+//                loadUrl(url)
+//            }
+//        },
+//        update = {
+//            it.loadUrl(url)
+//        },
+//        modifier = Modifier
+//    )
+
     var url by remember { mutableStateOf("file:///android_asset/chat.html") }
     var webView by remember { mutableStateOf<WebView?>(null)
     }
@@ -254,4 +266,5 @@ fun test(){
                 webView = this
             }
         })
+
     }

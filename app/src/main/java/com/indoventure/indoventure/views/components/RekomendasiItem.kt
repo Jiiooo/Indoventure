@@ -31,11 +31,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.indoventure.indoventure.R
-import com.indoventure.indoventure.data.Destinasi
-import com.indoventure.indoventure.ui.theme.IndoventureAppTheme
+import com.indoventure.indoventure.data.model.Destinasi
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

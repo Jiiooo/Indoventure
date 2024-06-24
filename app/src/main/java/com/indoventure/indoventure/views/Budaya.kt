@@ -3,7 +3,6 @@ package com.indoventure.indoventure.views
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,9 +57,10 @@ import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.rememberPagerState
 import com.indoventure.indoventure.R
 import com.indoventure.indoventure.navigation.Screen
-import com.indoventure.indoventure.data.Destinasi
+import com.indoventure.indoventure.data.model.Destinasi
 import com.indoventure.indoventure.data.DummyData
-import com.indoventure.indoventure.views.components.BudayaItem
+import com.indoventure.indoventure.data.model.Budaya
+import com.indoventure.indoventure.views.components.BudayaItem2
 import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPagerApi::class)
@@ -68,13 +68,12 @@ import kotlinx.coroutines.delay
 fun Budaya(
     navController: NavController,
     modifier: Modifier = Modifier,
-    desti: List<Destinasi> = DummyData.ListDestinasi,
+    desti: List<Budaya> = DummyData.ListBudaya,
 ) {
     val images = listOf(
-        R.drawable.a1,
-        R.drawable.a2,
-        R.drawable.a3,
-        R.drawable.a4,
+        R.drawable.prambanan1,
+        R.drawable.sambisari1,
+        R.drawable.affandi1,
     )
     val pagerState = rememberPagerState(
         pageCount =
@@ -237,8 +236,8 @@ fun Budaya(
                     modifier = modifier.fillMaxSize()
                 ){
                     items(desti, key = { it.id }){
-                        BudayaItem(destinasi = it, modifier = Modifier) { id ->
-                            navController.navigate(Screen.Detail.route + "/$id")
+                        BudayaItem2(budaya = it, modifier = Modifier) { id ->
+                            navController.navigate(Screen.Detail1.route + "/$id")
                         }
                     }
                 }

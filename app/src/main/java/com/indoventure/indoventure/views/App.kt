@@ -120,6 +120,15 @@ fun App(
                     destinasiId = navBackStackEntry.arguments?.getInt("destinasiId")
                 )
             }
+            composable(
+                Screen.Detail1.route + "/{BudayaId}",
+                arguments = listOf(navArgument("BudayaId") { type = NavType.IntType })
+            ) { navBackStackEntry ->
+                DetailScreen1(
+                    navController = navController,
+                    BudayaId = navBackStackEntry.arguments?.getInt("BudayaId")
+                )
+            }
         }
     }
 }
