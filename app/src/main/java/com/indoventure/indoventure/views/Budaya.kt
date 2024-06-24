@@ -49,9 +49,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.google.accompanist.pager.ExperimentalPagerApi
 import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.rememberPagerState
@@ -268,4 +270,16 @@ fun IndicatorDots(isSelected: Boolean, modifier: Modifier) {
         .clip(CircleShape)
         .background(if (isSelected) Color(0xff373737) else Color(0xA8373737))
     )
+}
+
+@Preview
+@Composable
+fun PreviewBudayaScreen() {
+    val dummyNavController = rememberNavController()
+    val dummyBudayaList = listOf(
+        Budaya(id = 1, name = "Tari Kecak", kategori = "Tarian Tradisional", photos = listOf(R.drawable.prambanan1,R.drawable.prambanan2,R.drawable.prambanan3), detail = "", lokasi = ""),
+        Budaya(id = 2, name = "Wayang Kulit", kategori = "Pertunjukan Seni", photos = listOf(R.drawable.prambanan1,R.drawable.prambanan2,R.drawable.prambanan3), detail = "", lokasi = "")
+    )
+
+    Budaya(navController = dummyNavController, desti = dummyBudayaList)
 }
