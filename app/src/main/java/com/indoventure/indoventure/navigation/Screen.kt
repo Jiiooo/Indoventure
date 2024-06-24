@@ -10,6 +10,7 @@ sealed class Screen (val route: String){
     data object DetailDisimpan: Screen("Detail_Disimpan")
     data object Akun: Screen("Akun")
     data object Detail:Screen("Detail")
+    data object Detail1:Screen("Detail1")
     data object Budaya:Screen("Budaya")
     data object First:Screen("First")
     data object LoginScreen:Screen("Login")

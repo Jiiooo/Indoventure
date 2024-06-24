@@ -56,7 +56,7 @@ import com.google.accompanist.pager.ExperimentalPagerApi
 import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.rememberPagerState
 import com.indoventure.indoventure.R
-import com.indoventure.indoventure.data.Destinasi
+import com.indoventure.indoventure.data.model.Destinasi
 import com.indoventure.indoventure.data.DummyData
 import com.indoventure.indoventure.navigation.Screen
 import com.indoventure.indoventure.views.components.BudayaItem
