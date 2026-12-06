@@ -1,8 +1,93 @@
-<resources>
-    <string name="app_name">IndoventureApp</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Indoventure</string>
+    <string name="brand_first" translatable="false">Indo</string>
+    <string name="brand_second" translatable="false">venture</string>
+
     <string name="menu_beranda">Beranda</string>
     <string name="menu_suka">Suka</string>
     <string name="menu_tambah">Tambah</string>
-    <string name="disimpan">Disimpan</string>
-    <string name="akun">Akun</string>
+    <string name="menu_akun">Akun</string>
+    <string name="back">Kembali</string>
+
+    <string name="welcome_title">Selamat datang di Indoventure</string>
+    <string name="welcome_subtitle">Sumber informasi destinasi wisata Indonesia</string>
+    <string name="login">Masuk</string>
+    <string name="login_guest">Masuk sebagai tamu</string>
+    <string name="login_hint">Versi demo: isi apa saja untuk masuk, tidak ada akun yang dibuat.</string>
+    <string name="name_or_email">Nama / email</string>
+    <string name="password">Kata sandi</string>
+    <string name="confirm_password">Ulangi kata sandi</string>
+    <string name="show_password">Tampilkan kata sandi</string>
+    <string name="hide_password">Sembunyikan kata sandi</string>
+    <string name="no_account">Belum punya akun? Daftar</string>
+    <string name="sign_up">Daftar</string>
+    <string name="have_account">Sudah punya akun? Masuk</string>
+    <string name="first_name">Nama depan</string>
+    <string name="last_name">Nama belakang</string>
+    <string name="email">Email</string>
+    <string name="agree_terms">Saya setuju dengan Kebijakan Privasi dan Ketentuan</string>
+    <string name="password_mismatch">Kata sandi tidak sama</string>
+
+    <string name="home_heading">Situs budaya pilihan</string>
+    <string name="categories">Kategori</string>
+    <string name="open_chat">Buka asisten wisata</string>
+    <string name="chat_title">Asisten wisata</string>
+    <string name="chat_note">Memakai IBM Watson dan butuh internet. Jika tetap kosong, layanannya sedang tidak tersedia.</string>
+
+    <string name="category_culture">Budaya</string>
+    <string name="category_nature">Cagar Alam</string>
+    <string name="category_beach">Pantai</string>
+    <string name="category_religious">Wisata Religi</string>
+    <string name="category_shopping">Pusat Perbelanjaan</string>
+    <string name="category_culinary">Wisata Kuliner</string>
+    <string name="category_sport">Tempat Olahraga</string>
+    <string name="category_amusement">Taman Hiburan</string>
+    <string name="category_lodging">Penginapan</string>
+
+    <string name="empty_category_title">Belum ada destinasi</string>
+    <string name="empty_category_body">Kategori ini belum diisi. Coba kategori lain.</string>
+    <string name="empty_favorites_title">Belum ada favorit</string>
+    <string name="empty_favorites_body">Ketuk ikon hati pada destinasi untuk menyimpannya di sini.</string>
+    <string name="explore">Jelajahi destinasi</string>
+    <string name="not_found_title">Destinasi tidak ditemukan</string>
+    <string name="not_found_body">Kembali ke beranda lalu pilih destinasi lain.</string>
+
+    <string name="add_favorite">Tambahkan %1$s ke favorit</string>
+    <string name="remove_favorite">Hapus %1$s dari favorit</string>
+    <string name="photo_description" tools:ignore="PluralsCandidate">Foto %1$d dari %2$s</string>
+    <string name="tab_about">Detail</string>
+    <string name="tab_location">Lokasi</string>
+    <string name="tab_reviews">Ulasan</string>
+    <string name="empty_reviews_title">Belum ada ulasan</string>
+    <string name="empty_reviews_body">Fitur ulasan belum tersedia pada versi ini.</string>
+
+    <string name="map_unconfigured_title">Peta belum dikonfigurasi</string>
+    <string name="map_unconfigured_body">Isi MAPS_API_KEY di local.properties untuk menampilkan peta di sini.</string>
+    <string name="open_in_maps">Buka di aplikasi peta</string>
+    <string name="no_map_app">Tidak ada aplikasi peta di perangkat ini</string>
+    <string name="enable_my_location">Tampilkan lokasi saya</string>
+
+    <string name="add_title">Tambah destinasi</string>
+    <string name="add_photos" tools:ignore="PluralsCandidate">Pilih foto (%1$d dari 3)</string>
+    <string name="remove_photo">Hapus foto %1$d</string>
+    <string name="selected_photo">Foto pilihan %1$d</string>
+    <string name="destination_name">Nama wisata</string>
+    <string name="destination_detail">Penjelasan wisata</string>
+    <string name="destination_address">Alamat wisata</string>
+    <string name="required_field">Wajib diisi</string>
+    <string name="need_three_photos">Pilih 3 foto</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="save_unavailable">Data lengkap. Penyimpanan belum tersedia pada versi ini.</string>
+
+    <string name="guest">Tamu</string>
+    <string name="my_account">Akun saya</string>
+    <string name="notifications">Notifikasi</string>
+    <string name="language">Bahasa</string>
+    <string name="help">Bantuan</string>
+    <string name="logout">Keluar</string>
+    <string name="feature_unavailable">Fitur ini belum tersedia</string>
+    <string name="edit_profile">Edit profil</string>
+    <string name="name">Nama</string>
+    <string name="phone">Nomor HP</string>
 </resources>
