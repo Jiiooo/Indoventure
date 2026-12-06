@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Secrets / konfigurasi lokal
+app/google-services.json
+*.jks
+*.keystore
+/.idea
