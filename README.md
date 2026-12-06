@@ -1,43 +1,43 @@
 # Indoventure
 
-Aplikasi Android untuk menjelajahi destinasi wisata Indonesia: situs budaya, cagar alam, pantai, wisata religi, belanja, olahraga, dan lainnya. Dibangun dengan Kotlin dan Jetpack Compose (Material 3).
+An Android app for exploring tourist destinations in Indonesia: cultural sites, nature reserves, beaches, religious tourism, shopping, sports, and more. Built with Kotlin and Jetpack Compose (Material 3).
 
-> Proyek tim, dikerjakan bersama oleh [Sassan20](https://github.com/Sassan20) dan [Jiiooo](https://github.com/Jiiooo).
+> A team project, built together by [Sassan20](https://github.com/Sassan20) and [Jiiooo](https://github.com/Jiiooo).
 
 <p>
-  <img src="docs/screenshots/welcome.png" width="180" alt="Layar sambutan">
-  <img src="docs/screenshots/home.png" width="180" alt="Beranda dengan kategori">
-  <img src="docs/screenshots/detail.png" width="180" alt="Detail destinasi">
-  <img src="docs/screenshots/category.png" width="180" alt="Daftar per kategori">
-  <img src="docs/screenshots/home-dark.png" width="180" alt="Beranda tema gelap">
+  <img src="docs/screenshots/welcome.png" width="180" alt="Welcome screen">
+  <img src="docs/screenshots/home.png" width="180" alt="Home with categories">
+  <img src="docs/screenshots/detail.png" width="180" alt="Destination detail">
+  <img src="docs/screenshots/category.png" width="180" alt="Category list">
+  <img src="docs/screenshots/home-dark.png" width="180" alt="Home in dark theme">
 </p>
 
-## Fitur
+## Features
 
-- Beranda dengan situs budaya pilihan dan chip kategori (9 kategori).
-- Daftar per kategori dengan keadaan kosong bila belum ada data.
-- Detail destinasi: galeri foto, deskripsi, tab lokasi (Google Maps) dan ulasan.
-- Favorit (disimpan di memori selama aplikasi berjalan).
-- Formulir tambah destinasi dengan pemilih foto dan validasi.
-- Akun: profil, edit profil, keluar.
-- Asisten wisata (widget IBM Watson di WebView).
-- Tema terang dan gelap, edge-to-edge, dan target sentuh minimal 48dp dengan deskripsi aksesibilitas.
+- Home screen with featured cultural sites and category chips (9 categories).
+- Per-category lists, with an empty state when there is no data yet.
+- Destination detail: photo gallery, description, and tabs for location (Google Maps) and reviews.
+- Favorites (kept in memory while the app is running).
+- Add-destination form with a photo picker and validation.
+- Account: profile, edit profile, sign out.
+- Travel assistant (an IBM Watson widget in a WebView).
+- Light and dark themes, edge-to-edge layout, and touch targets of at least 48dp with accessibility descriptions.
 
 ## Tech stack
 
-Kotlin 2.2, Jetpack Compose + Material 3, Navigation Compose, Coil, Maps Compose, Google Play Services Location, Gradle (Kotlin DSL) dengan version catalog, AGP 8.13. `minSdk` 24, `compileSdk`/`targetSdk` 36.
+Kotlin 2.2, Jetpack Compose + Material 3, Navigation Compose, Coil, Maps Compose, Google Play Services Location, and Gradle (Kotlin DSL) with a version catalog, AGP 8.13. `minSdk` 24, `compileSdk`/`targetSdk` 36.
 
-## Menjalankan
+## Running the app
 
-1. Buka proyek di Android Studio (versi terbaru) atau pakai JDK 17+ untuk Gradle.
-2. (Opsional) Pasang kunci Google Maps agar tab **Lokasi** menampilkan peta. Tambahkan ke `local.properties` di root proyek (file ini sudah di-`.gitignore`):
+1. Open the project in a recent version of Android Studio, or use JDK 17+ for Gradle.
+2. (Optional) Add a Google Maps key so the **Location** tab shows a map. Add it to `local.properties` in the project root (this file is already in `.gitignore`):
 
    ```properties
-   MAPS_API_KEY=isi_kunci_anda
+   MAPS_API_KEY=your_key_here
    ```
 
-   Buat kunci di [Google Cloud Console](https://console.cloud.google.com/google/maps-apis) (Maps SDK for Android) dan batasi ke package `com.indoventure.indoventure`. Tanpa kunci aplikasi tetap berjalan; tab Lokasi menampilkan tombol untuk membuka lokasi di aplikasi peta lain.
-3. Bangun dan pasang:
+   Create a key in the [Google Cloud Console](https://console.cloud.google.com/google/maps-apis) (Maps SDK for Android) and restrict it to the package `com.indoventure.indoventure`. Without a key the app still runs; the Location tab shows a button that opens the place in another maps app instead.
+3. Build and install:
 
    ```bash
    ./gradlew installDebug
@@ -45,14 +45,14 @@ Kotlin 2.2, Jetpack Compose + Material 3, Navigation Compose, Coil, Maps Compose
 
 ### Firebase
 
-`app/google-services.json` tidak disimpan di repositori. Plugin `google-services` hanya aktif bila file itu ada, jadi build tetap berjalan tanpanya. Untuk memakai Firebase sendiri, unduh `google-services.json` dari proyek Firebase Anda dan letakkan di `app/`.
+`app/google-services.json` is not stored in the repository. The `google-services` plugin is only applied when that file exists, so the build works without it. To use your own Firebase project, download `google-services.json` from it and place it in `app/`.
 
-## Catatan
+## Notes
 
-- Data destinasi adalah data contoh statis (`data/DestinationData.kt`); belum ada backend.
-- Login dan daftar masih tampilan demo tanpa autentikasi nyata.
-- Widget asisten wisata memuat skrip IBM Watson dari internet; bila layanannya sudah nonaktif, layarnya kosong.
+- Destination data is static sample data (`data/DestinationData.kt`); there is no backend yet.
+- Sign-in and sign-up are demo screens without real authentication.
+- The travel assistant widget loads an IBM Watson script from the internet; if that service has been shut down, the screen is blank.
 
-## Lisensi
+## License
 
 [MIT](LICENSE)
