@@ -1,26 +1,23 @@
 package com.indoventure.indoventure.navigation
 
-sealed class Screen (val route: String){
-//    data object Login : Screen("login")
-    data object App : Screen("App")
-    data object Beranda : Screen("Beranda")
-    data object Suka: Screen("Suka")
-    data object Tambah: Screen("Tambah")
-    data object Disimpan: Screen("Disimpan")
-    data object DetailDisimpan: Screen("Detail_Disimpan")
-    data object Akun: Screen("Akun")
-    data object Detail:Screen("Detail")
-    data object Detail1:Screen("Detail1")
-    data object Budaya:Screen("Budaya")
-    data object First:Screen("First")
-    data object LoginScreen:Screen("Login")
-    data object SignUpScreen:Screen("SignUp")
-    data object Mall:Screen("Mall")
-    data object Restoran:Screen("Restoran")
-    data object Gym:Screen("Gym")
-    data object THiburan:Screen("THiburan")
-    data object Pantai:Screen("Pantai")
-    data object Hotel:Screen("Hotel")
-    data object Religi:Screen("Religi")
-    data object Alam:Screen("Alam")
+import com.indoventure.indoventure.data.Category
+
+sealed class Screen(val route: String) {
+    data object Welcome : Screen("welcome")
+    data object Login : Screen("login")
+    data object SignUp : Screen("signup")
+    data object Home : Screen("home")
+    data object Favorites : Screen("favorites")
+    data object Add : Screen("add")
+    data object Profile : Screen("profile")
+    data object EditProfile : Screen("profile/edit")
+    data object Chat : Screen("chat")
+
+    data object CategoryList : Screen("category/{category}") {
+        fun routeFor(category: Category) = "category/${category.name}"
+    }
+
+    data object Detail : Screen("detail/{id}") {
+        fun routeFor(id: Int) = "detail/$id"
+    }
 }
